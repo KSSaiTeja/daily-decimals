@@ -1,0 +1,30 @@
+/** Semantic image paths (renamed from Figma Make hash filenames). */
+export const images = {
+  logoPrimary: "/images/logo-primary.png",
+  logoSecondary: "/images/logo-secondary.png",
+  founderAvatars: [
+    "/images/founder-avatar-1.png",
+    "/images/founder-avatar-2.png",
+    "/images/founder-avatar-3.png",
+  ],
+  heroShowcase: "/images/hero-showcase.png",
+  servicesHero: "/images/services-hero.png",
+  processBackground: "/images/process-background.png",
+  processOverlay: "/images/process-overlay.png",
+  contactBackground: "/images/contact-background.png",
+  footerBackground: "/images/footer-background.png",
+  interiorShowcase: "/images/interior-showcase.png",
+  innovationVisual: "/images/innovation-visual.png",
+  productDetail: "/images/product-detail.png",
+  personaBlur: "/images/persona-blur.png",
+  personaSharp: "/images/persona-sharp.png",
+  testimonialAvatar: "/images/testimonial-avatar.png",
+  testimonialFeature: "/images/testimonial-feature.png",
+  statAvatars: [
+    "/images/stat-avatar-1.png",
+    "/images/stat-avatar-2.png",
+    "/images/stat-avatar-3.png",
+    "/images/stat-avatar-4.png",
+    "/images/stat-avatar-5.png",
+  ],
+} as const;
