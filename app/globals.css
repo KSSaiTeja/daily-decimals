@@ -16,7 +16,22 @@
 }
 
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
+  overflow-x: hidden;
+  overflow-y: scroll;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+html::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
 }
 
 body {
@@ -24,6 +39,14 @@ body {
   color: var(--color-ink);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  min-height: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 ::selection {
@@ -54,6 +77,48 @@ body {
 
 .animate-marquee-reverse {
   animation: marquee-reverse 32s linear infinite;
+}
+
+/* Contact form — minimal underline fields, no browser autofill chrome */
+[data-contact-form] .contact-field {
+  -webkit-appearance: none;
+  appearance: none;
+  box-shadow: none !important;
+}
+
+[data-contact-form] .contact-field:focus,
+[data-contact-form] .contact-field:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+  --tw-ring-shadow: 0 0 #0000 !important;
+}
+
+[data-contact-form] .contact-field:-webkit-autofill,
+[data-contact-form] .contact-field:-webkit-autofill:hover,
+[data-contact-form] .contact-field:-webkit-autofill:focus,
+[data-contact-form] .contact-field:-webkit-autofill:active {
+  -webkit-text-fill-color: #ffffff !important;
+  caret-color: #ffffff;
+  border: 0 !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2) !important;
+  -webkit-box-shadow: 0 0 0 1000px transparent inset !important;
+  box-shadow: 0 0 0 1000px transparent inset !important;
+  transition: background-color 99999s ease-out 0s;
+}
+
+[data-contact-form] .contact-field:autofill,
+[data-contact-form] .contact-field:-moz-autofill,
+[data-contact-form] .contact-field:-moz-autofill-preview {
+  box-shadow: 0 0 0 1000px transparent inset !important;
+  -webkit-text-fill-color: #ffffff !important;
+  color: #ffffff !important;
+  background-color: transparent !important;
+  border: 0 !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2) !important;
+}
+
+[data-contact-form] .contact-field:invalid {
+  box-shadow: none !important;
 }
 
 @media (prefers-reduced-motion: reduce) {

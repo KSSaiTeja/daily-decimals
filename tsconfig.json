@@ -23,5 +23,5 @@
     ".next/types/**/*.ts",
     ".next/dev/types/**/*.ts"
   ],
-  "exclude": ["node_modules", "Figma-Make-Version"]
+  "exclude": ["node_modules"]
 }

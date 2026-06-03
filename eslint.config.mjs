@@ -5,7 +5,12 @@ import nextTs from "eslint-config-next/typescript";
 const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
-  globalIgnores([".next/**", "out/**", "build/**", "Figma-Make-Version/**"]),
+  globalIgnores([
+    ".next/**",
+    "out/**",
+    "build/**",
+    "components/home/generated/**/*.generated.tsx",
+  ]),
 ]);
 
 export default eslintConfig;

@@ -1,7 +1,9 @@
+import { sectionLayout } from "@/lib/design/section-layout";
+
 /** Figma artboard: Daily Decimals Website (node 15:2278) */
 export const design = {
   canvasWidth: 1728,
-  canvasHeight: 9634,
+  canvasHeight: sectionLayout.canvasHeight,
   contentInset: 64,
   contentWidth: 1600,
   colors: {
