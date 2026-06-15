@@ -13,6 +13,254 @@
   --color-line: #d6dbdc;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+@utility font-heading {
+  font-family: var(--font-heading);
+}
+
+/* ── Section typography scale (Inter, tight tracking, structured casing) ── */
+
+/** Eyebrow / kicker — ALL CAPS · brand orange · medium */
+@utility type-eyebrow {
+  font-family: var(--font-sans);
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  color: var(--color-brand);
+}
+
+/** Display line — emphasis · sentence case · semibold */
+@utility type-display {
+  font-family: var(--font-sans);
+  font-size: 4.5rem;
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.05em;
+  color: var(--color-ink);
+}
+
+/** Display line — lead · sentence case · medium (lighter first line) */
+@utility type-display-lead {
+  font-family: var(--font-sans);
+  font-size: 4.5rem;
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.05em;
+  color: var(--color-ink);
+}
+
+/** Section subtitle — sentence case · caption tone */
+@utility type-lead {
+  font-family: var(--font-sans);
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  color: var(--color-ink-caption);
+}
+
+/** Inline label — ALL CAPS · muted */
+@utility type-kicker {
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+
+/** Dark-surface list label */
+@utility type-list-label {
+  font-family: var(--font-sans);
+  font-size: 1.125rem;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+}
+
+/** Dark-surface row index */
+@utility type-list-index {
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  font-variant-numeric: tabular-nums;
+}
+
+/** Display on dark panels */
+@utility type-display-inverse {
+  font-family: var(--font-sans);
+  font-size: 4.5rem;
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.05em;
+  color: #ffffff;
+}
+
+@utility type-display-lead-inverse {
+  font-family: var(--font-sans);
+  font-size: 4.5rem;
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.05em;
+  color: #ffffff;
+}
+
+@utility type-lead-inverse {
+  font-family: var(--font-sans);
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  color: color-mix(in srgb, #ffffff 52%, transparent);
+}
+
+/** Eyebrow — ALL CAPS · ink (non-brand kicker) */
+@utility type-eyebrow-neutral {
+  font-family: var(--font-sans);
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  color: var(--color-ink);
+}
+
+/** Eyebrow on dark surfaces */
+@utility type-eyebrow-inverse {
+  font-family: var(--font-sans);
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+/** Display — 64px char titles (services animation) */
+@utility type-display-char {
+  font-family: var(--font-sans);
+  font-size: 4rem;
+  font-weight: 600;
+  line-height: 1.0625;
+  letter-spacing: -0.05em;
+  color: var(--color-ink);
+}
+
+/** Display — XL marquee emphasis */
+@utility type-display-xl {
+  font-family: var(--font-sans);
+  font-size: 8rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  color: var(--color-brand);
+}
+
+/** Prose emphasis — about slogan blocks */
+@utility type-prose {
+  font-family: var(--font-sans);
+  font-size: 2.5rem;
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.0225em;
+  color: var(--color-ink);
+}
+
+/** UI body — matches hero nav rhythm */
+@utility type-body {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.25;
+  letter-spacing: -0.009em;
+  color: var(--color-ink-subtle);
+}
+
+/** UI body — medium emphasis */
+@utility type-body-md {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.375;
+  letter-spacing: -0.02em;
+  color: var(--color-ink);
+}
+
+/** Section card / stat label — 24px */
+@utility type-title {
+  font-family: var(--font-sans);
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1.33;
+  letter-spacing: -0.03em;
+  color: var(--color-ink);
+}
+
+/** Pull quote / stage heading — 42px */
+@utility type-quote {
+  font-family: var(--font-sans);
+  font-size: 2.625rem;
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  color: var(--color-ink);
+}
+
+/** Accent stage number */
+@utility type-accent-number {
+  font-family: var(--font-sans);
+  font-size: 3.25rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--color-brand);
+}
+
+/** FAQ / accordion question */
+@utility type-question {
+  font-family: var(--font-sans);
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1.17;
+  letter-spacing: -0.0075em;
+  color: var(--color-ink);
+}
+
+/** Caption — 16px muted */
+@utility type-caption {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.375;
+  letter-spacing: -0.03em;
+  color: var(--color-ink-caption);
+}
+
+/** Ribbon / marquee line */
+@utility type-marquee {
+  font-family: var(--font-sans);
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.08em;
+  color: #ffffff;
+}
+
+/** Small bento label */
+@utility type-label-sm {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.33;
+  letter-spacing: -0.03em;
+  color: var(--color-ink-caption);
 }
 
 html {
@@ -79,6 +327,50 @@ body {
   animation: marquee-reverse 32s linear infinite;
 }
 
+@keyframes about-availability-pulse-ring {
+  0% {
+    transform: scale(0.55);
+    opacity: 0.75;
+  }
+  65% {
+    opacity: 0.18;
+  }
+  100% {
+    transform: scale(2.45);
+    opacity: 0;
+  }
+}
+
+@keyframes about-availability-pulse-core {
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow:
+      0 0 0 0 rgba(9, 195, 0, 0.42),
+      0 0 10px rgba(9, 195, 0, 0.45);
+  }
+  50% {
+    transform: scale(1.1);
+    box-shadow:
+      0 0 0 4px rgba(9, 195, 0, 0.14),
+      0 0 14px rgba(9, 195, 0, 0.55);
+  }
+}
+
+.about-availability-pulse-ring {
+  animation: about-availability-pulse-ring 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  will-change: transform, opacity;
+}
+
+.about-availability-pulse-ring--delayed {
+  animation-delay: 1.2s;
+}
+
+.about-availability-pulse-core {
+  animation: about-availability-pulse-core 2.4s cubic-bezier(0.45, 0, 0.2, 1) infinite;
+  will-change: transform, box-shadow;
+}
+
 /* Contact form — minimal underline fields, no browser autofill chrome */
 [data-contact-form] .contact-field {
   -webkit-appearance: none;
@@ -121,9 +413,50 @@ body {
   box-shadow: none !important;
 }
 
+/* Methodology cards — prevent description clipping inside pinned viewport */
+[data-process-cards] [data-name="header and descr"] {
+  overflow: visible;
+}
+
+[data-process-cards] [data-name="descr container"] {
+  overflow: visible;
+}
+
+[data-process-cards]
+  [data-name="Technical assignment, measuring the site, and assessing remodeling needs."] {
+  max-width: 280px;
+  width: 100%;
+}
+
+[data-process-cards] [data-name="Container"] .type-body p {
+  overflow-wrap: anywhere;
+}
+
+/* Prevent heading flash before GSAP sets initial reveal state */
+@media (prefers-reduced-motion: no-preference) {
+  [data-industries-eyebrow],
+  [data-industries-subtitle],
+  [data-industries-title-lead],
+  [data-industries-title-emphasis],
+  [data-industries-panel],
+  [data-funnel-eyebrow],
+  [data-funnel-subtitle],
+  [data-funnel-title-lead],
+  [data-funnel-title-emphasis],
+  [data-process-eyebrow],
+  [data-process-subtitle],
+  [data-process-title-lead],
+  [data-process-title-emphasis] {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee,
-  .animate-marquee-reverse {
+  .animate-marquee-reverse,
+  .about-availability-pulse-ring,
+  .about-availability-pulse-core {
     animation: none;
   }
 }

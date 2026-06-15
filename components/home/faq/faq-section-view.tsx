@@ -30,10 +30,7 @@ export function FaqSectionView() {
         data-name="Container"
       >
         <div className="flex w-full flex-col items-center gap-[16px] overflow-clip" data-name="Top">
-          <p
-            data-faq-eyebrow
-            className="w-full text-center font-['Inter',sans-serif] text-[24px] font-medium leading-[40px] tracking-[-1.92px] text-[#ff4d00]"
-          >
+          <p data-faq-eyebrow className="type-eyebrow w-full text-center">
             ( FAQ&apos;s️ )
           </p>
 
@@ -46,18 +43,12 @@ export function FaqSectionView() {
               maskSize: "100% 100%",
             }}
           >
-            <h2
-              data-faq-heading
-              className="text-center font-['Cal_Sans',sans-serif] text-[64px] leading-[68px] text-[#131313]"
-            >
+            <h2 data-faq-heading className="type-display-char text-center">
               Your Questions, Answered
             </h2>
           </div>
 
-          <p
-            data-faq-subtitle
-            className="text-center font-['Inter',sans-serif] text-[16px] font-normal leading-[20px] tracking-[-0.14px] text-[#5c5c5c]"
-          >
+          <p data-faq-subtitle className="type-body text-center">
             Helping you understand our process and offerings at Agero.
           </p>
         </div>

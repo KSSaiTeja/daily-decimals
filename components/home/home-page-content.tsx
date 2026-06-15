@@ -3,32 +3,30 @@
 import { RibbonBarsSection } from "@/components/home/ribbon/bars-section";
 import {
   AboutSection,
+  IndustriesSection,
   AdvantagesSection,
   ContactSection,
   FooterCtaSection,
-  HeroSection,
-  HomeHeader,
-  HomeNotch,
+  FunnelSection,
   ProcessSection,
   ServicesSection,
   TestimonialsSection,
 } from "@/components/home/sections";
 
-/** High-level page composition. Section internals live under `home/sections` + `home/internal`. */
+/** Scaled artboard sections (hero + header render outside the canvas). */
 export function HomePageContent() {
   return (
-    <div className="bg-surface relative size-full" data-name="Daily Decimals Website">
-      <HomeHeader />
-      <HomeNotch />
-      <HeroSection />
+    <div className="relative size-full">
       <RibbonBarsSection />
       <AboutSection />
+      <IndustriesSection />
+      <FunnelSection />
       <ServicesSection />
+      <AdvantagesSection />
       <ProcessSection />
       <TestimonialsSection />
       <ContactSection />
       <FooterCtaSection />
-      <AdvantagesSection />
     </div>
   );
 }

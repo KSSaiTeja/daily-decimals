@@ -1,7 +1,7 @@
 "use client";
 
-import { ProcessSectionFrame } from "@/components/home/generated/figma-home.generated";
 import { useProcessSectionAnimations } from "@/components/home/process/section-animations";
+import { ProcessStickyView } from "@/components/home/process/process-sticky-view";
 import { sectionLayout } from "@/lib/design/section-layout";
 import { useRef } from "react";
 
@@ -25,9 +25,9 @@ export function ProcessSection() {
       <div
         ref={stickyRef}
         data-process-sticky-viewport
-        className="flex min-h-screen w-full items-center justify-center"
+        className="flex h-screen w-full overflow-visible"
       >
-        <ProcessSectionFrame />
+        <ProcessStickyView />
       </div>
     </div>
   );

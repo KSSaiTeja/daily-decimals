@@ -14,8 +14,17 @@ import { HeroLogoMarquee } from "@/components/home/hero/logo-marquee";
 import gsap from "gsap";
 import { FooterIstClock } from "@/components/home/footer/ist-clock";
 import { useAboutSectionAnimations } from "@/components/home/about/section-animations";
+import { AdvantagesSectionHeader } from "@/components/home/advantages/advantages-section-header";
 import { useAdvantagesSectionAnimations } from "@/components/home/advantages/section-animations";
+import { ProcessSectionHeader } from "@/components/home/process/process-section-header";
+import {
+  getSelectedService,
+  SERVICE_TABS,
+  type ServiceContent,
+} from "@/components/home/services/data";
+import { ServicesSectionHeader } from "@/components/home/services/services-section-header";
 import { useServicesSectionAnimations } from "@/components/home/services/section-animations";
+import { sectionShell } from "@/lib/design/section-typography";
 import { isServiceLottieLabel, ServiceLottie } from "@/components/home/services/service-lottie";
 import { SERVICE_LOTTIE } from "@/components/home/services/lottie-config";
 import { sectionLayout } from "@/lib/design/section-layout";
@@ -25,6 +34,7 @@ import {
   useFounderStackEntrance,
   useRevealFromBottom,
 } from "@/components/home/hero/site-chrome";
+import { LucideArrow } from "@/components/icons/lucide-arrow";
 import { useLayoutEffect, useRef, useState, type CSSProperties, type RefObject } from "react";
 import {
   logoPrimary,
@@ -45,8 +55,6 @@ import {
   iconAccent4,
   iconAccent5,
   iconAccent6,
-  servicesHero,
-  serviceDetail,
   processBackground,
   processOverlay,
   iconAccent13,
@@ -76,73 +84,6 @@ import {
 } from "@/lib/images";
 import { masks } from "@/lib/svg/masks";
 
-
-const SERVICE_TABS = [
-  "Web Design",
-  "Brand Design",
-  "Social Media",
-  "SEO",
-  "Production",
-] as const;
-
-type ServiceTabLabel = (typeof SERVICE_TABS)[number];
-
-type ServiceContent = {
-  label: ServiceTabLabel;
-  description: [string, string];
-  tags: [string, string, string];
-  backgroundPhrase: string;
-  baseImage: string;
-  detailImage: string;
-};
-
-const SERVICES_CONTENT: Record<ServiceTabLabel, ServiceContent> = {
-  "Brand Design": {
-    label: "Brand Design",
-    description: ["We build clear brand systems that", "make your business instantly memorable."],
-    tags: ["Brand Strategy", "Identity Systems", "Guidelines"],
-    backgroundPhrase: "Brand Design",
-    baseImage: servicesHero,
-    detailImage: serviceDetail,
-  },
-  "Web Design": {
-    label: "Web Design",
-    description: ["We design conversion-focused websites", "with premium responsive experiences."],
-    tags: ["UX/UI Design", "Responsive Layouts", "Web Development"],
-    backgroundPhrase: "Web Design",
-    baseImage: interiorShowcase,
-    detailImage: productDetail,
-  },
-  "Social Media": {
-    label: "Social Media",
-    description: ["We craft social-first creative systems", "that grow attention and retention."],
-    tags: ["Content Direction", "Campaign Creatives", "Reels & Shorts"],
-    backgroundPhrase: "Social Media",
-    baseImage: testimonialFeature,
-    detailImage: innovationVisual,
-  },
-  SEO: {
-    label: "SEO",
-    description: ["We improve discoverability with", "technical SEO and content strategy."],
-    tags: ["Technical SEO", "Content SEO", "Analytics"],
-    backgroundPhrase: "SEO Performance",
-    baseImage: advantageVisual3,
-    detailImage: advantageVisual1,
-  },
-  Production: {
-    label: "Production",
-    description: ["We produce polished visual assets", "across photo, video, and campaign media."],
-    tags: ["Creative Production", "Video Editing", "Launch Assets"],
-    backgroundPhrase: "Creative Production",
-    baseImage: advantageVisual2,
-    detailImage: advantageVisual4,
-  },
-};
-
-function getSelectedService(selectedTab: number) {
-  const safeIndex = Math.max(0, Math.min(selectedTab, SERVICE_TABS.length - 1));
-  return SERVICES_CONTENT[SERVICE_TABS[safeIndex]];
-}
 
 function LinkLogo() {
   return (
@@ -2234,7 +2175,7 @@ export function HeroSectionFrame() {
 function Container24() {
   return (
     <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-name="Container">
-      <div className="flex flex-col font-['Inter:Medium',sans-serif] font-medium justify-center leading-[0] not-italic relative shrink-0 text-[#ff4d00] text-[14px] tracking-[-0.42px] whitespace-nowrap">
+      <div className="type-kicker flex flex-col justify-center leading-[0] relative shrink-0 text-brand text-[0.875rem] normal-case tracking-[-0.03em] whitespace-nowrap">
         <p data-about-year className="leading-[20px]">2026</p>
       </div>
     </div>
@@ -2260,7 +2201,7 @@ function Year() {
 function Container25() {
   return (
     <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-name="Container">
-      <div className="flex flex-col font-['Inter:Semi_Bold',sans-serif] font-semibold justify-center leading-[0] not-italic relative shrink-0 text-[40px] text-black tracking-[-0.9px] w-[1188px] whitespace-pre-wrap">
+      <div className="type-prose flex flex-col justify-center leading-[0] relative shrink-0 w-[1188px] whitespace-pre-wrap">
         <p data-about-word-reveal className="leading-[42px]">
           Whether it&apos;s your home, office, or a commercial project, we are always dedicated to bringing your vision to life. Our numbers speak better than words:
         </p>
@@ -2297,7 +2238,7 @@ function Slogan() {
 function Container29() {
   return (
     <div className="content-stretch flex flex-col items-start relative shrink-0" data-name="Container">
-      <div className="flex flex-col font-['Inter:Semi_Bold',sans-serif] font-semibold justify-center leading-[0] not-italic relative shrink-0 text-[72px] text-black tracking-[-3.6px] whitespace-nowrap">
+      <div className="type-display flex flex-col justify-center leading-[0] relative shrink-0 whitespace-nowrap">
         <p data-about-counter-target="2025" className="leading-[normal]">2025</p>
       </div>
     </div>
@@ -2323,7 +2264,7 @@ function Container27() {
 function Heading3() {
   return (
     <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-name="Heading 4">
-      <div className="flex flex-col font-['Inter:Medium',sans-serif] font-medium justify-center leading-[0] not-italic relative shrink-0 text-[24px] text-black tracking-[-0.72px] w-full">
+      <div className="type-title flex flex-col justify-center leading-[0] relative shrink-0 w-full">
         <p className="leading-[32px]">Year of establishment</p>
       </div>
     </div>
@@ -2341,7 +2282,7 @@ function YearOfEstablishment() {
 function Container31() {
   return (
     <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-name="Container">
-      <div className="flex flex-col font-['Inter:Medium',sans-serif] font-medium justify-center leading-[0] not-italic relative shrink-0 text-[#828487] text-[16px] tracking-[-0.48px] w-full">
+      <div className="type-caption flex flex-col justify-center leading-[0] relative shrink-0 w-full">
         <p className="leading-[22px]">More than 10 years in the field</p>
       </div>
     </div>
@@ -2507,7 +2448,7 @@ function Container26() {
 function Container35() {
   return (
     <div className="content-stretch flex flex-col items-start relative shrink-0" data-name="Container">
-      <div className="flex flex-col font-['Inter:Semi_Bold',sans-serif] font-semibold justify-center leading-[0] not-italic relative shrink-0 text-[72px] text-black tracking-[-3.6px] whitespace-nowrap">
+      <div className="type-display flex flex-col justify-center leading-[0] relative shrink-0 whitespace-nowrap">
         <p data-about-counter-target="304" className="leading-[normal]">304</p>
       </div>
     </div>
@@ -2533,7 +2474,7 @@ function Container33() {
 function Heading4() {
   return (
     <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-name="Heading 4">
-      <div className="flex flex-col font-['Inter:Medium',sans-serif] font-medium justify-center leading-[0] not-italic relative shrink-0 text-[24px] text-black tracking-[-0.72px] w-full">
+      <div className="type-title flex flex-col justify-center leading-[0] relative shrink-0 w-full">
         <p className="leading-[32px]">Projects are launched</p>
       </div>
     </div>
@@ -2551,7 +2492,7 @@ function ProjectsAreLaunched() {
 function Container37() {
   return (
     <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-name="Container">
-      <div className="flex flex-col font-['Inter:Medium',sans-serif] font-medium justify-center leading-[0] not-italic relative shrink-0 text-[#828487] text-[16px] tracking-[-0.48px] w-full">
+      <div className="type-caption flex flex-col justify-center leading-[0] relative shrink-0 w-full">
         <p className="leading-[22px]">A lot of projects are done</p>
       </div>
     </div>
@@ -2730,7 +2671,7 @@ function YearLaunched() {
 function Container41() {
   return (
     <div className="content-stretch flex flex-col items-start relative shrink-0" data-name="Container">
-      <div className="flex flex-col font-['Inter:Semi_Bold',sans-serif] font-semibold justify-center leading-[0] not-italic relative shrink-0 text-[72px] text-black tracking-[-3.6px] whitespace-nowrap">
+      <div className="type-display flex flex-col justify-center leading-[0] relative shrink-0 whitespace-nowrap">
         <p data-about-counter-target="189" className="leading-[normal]">189</p>
       </div>
     </div>
@@ -2756,7 +2697,7 @@ function Container39() {
 function Heading5() {
   return (
     <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-name="Heading 4">
-      <div className="flex flex-col font-['Inter:Medium',sans-serif] font-medium justify-center leading-[0] not-italic relative shrink-0 text-[24px] text-black tracking-[-0.72px] w-full">
+      <div className="type-title flex flex-col justify-center leading-[0] relative shrink-0 w-full">
         <p className="leading-[32px]">Clients are satisfied</p>
       </div>
     </div>
@@ -2774,7 +2715,7 @@ function YearOfEstablishment1() {
 function Container43() {
   return (
     <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-name="Container">
-      <div className="flex flex-col font-['Inter:Medium',sans-serif] font-medium justify-center leading-[0] not-italic relative shrink-0 text-[#828487] text-[16px] tracking-[-0.48px] w-full">
+      <div className="type-caption flex flex-col justify-center leading-[0] relative shrink-0 w-full">
         <p className="leading-[22px]">These people love us</p>
       </div>
     </div>
@@ -2940,7 +2881,7 @@ function Container38() {
 function Container47() {
   return (
     <div className="content-stretch flex flex-col items-start relative shrink-0" data-name="Container">
-      <div className="flex flex-col font-['Inter:Semi_Bold',sans-serif] font-semibold justify-center leading-[0] not-italic relative shrink-0 text-[72px] text-black tracking-[-3.6px] whitespace-nowrap">
+      <div className="type-display flex flex-col justify-center leading-[0] relative shrink-0 whitespace-nowrap">
         <p data-about-counter-target="12" className="leading-[normal]">12</p>
       </div>
     </div>
@@ -2966,7 +2907,7 @@ function Container45() {
 function Heading6() {
   return (
     <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-name="Heading 4">
-      <div className="flex flex-col font-['Inter:Medium',sans-serif] font-medium justify-center leading-[0] not-italic relative shrink-0 text-[24px] text-black tracking-[-0.72px] w-full">
+      <div className="type-title flex flex-col justify-center leading-[0] relative shrink-0 w-full">
         <p className="leading-[32px]">Projects in work</p>
       </div>
     </div>
@@ -2984,7 +2925,7 @@ function ProjectsAreLaunched1() {
 function Container49() {
   return (
     <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-name="Container">
-      <div className="flex flex-col font-['Inter:Medium',sans-serif] font-medium justify-center leading-[0] not-italic relative shrink-0 text-[#828487] text-[16px] tracking-[-0.48px] w-full">
+      <div className="type-caption flex flex-col justify-center leading-[0] relative shrink-0 w-full">
         <p className="leading-[22px]">What we do right now</p>
       </div>
     </div>
@@ -3162,8 +3103,8 @@ function Numblocks() {
 function Container51() {
   return (
     <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-name="Container">
-      <div className="flex flex-col font-['Inter:Semi_Bold',sans-serif] font-semibold justify-center leading-[0] not-italic relative shrink-0 text-[16px] text-black tracking-[-0.48px] whitespace-nowrap">
-        <p className="leading-[22px]">Want us to audit your business?</p>
+      <div className="flex flex-col font-['Inter:Semi_Bold',sans-serif] font-semibold justify-center leading-[0] not-italic relative shrink-0 text-[20px] text-black tracking-[-0.6px] whitespace-nowrap">
+        <p className="leading-[28px]">Want us to audit your business?</p>
       </div>
     </div>
   );
@@ -3171,7 +3112,7 @@ function Container51() {
 
 function Container50() {
   return (
-    <div className="content-stretch flex flex-col items-start relative shrink-0 w-[233px]" data-name="Container">
+    <div className="content-stretch flex flex-[1_0_0] flex-col items-start min-w-px relative" data-name="Container">
       <Container51 />
     </div>
   );
@@ -3179,7 +3120,7 @@ function Container50() {
 
 function ButtonName() {
   return (
-    <div className="content-stretch flex items-center justify-center pr-[12px] relative shrink-0" data-name="button name">
+    <div className="content-stretch flex flex-[1_0_0] items-center justify-center min-w-px pr-[16px] relative" data-name="button name">
       <Container50 />
     </div>
   );
@@ -3187,25 +3128,18 @@ function ButtonName() {
 
 function ArrowIcon() {
   return (
-    <div className="min-h-[20px] min-w-[20px] relative shrink-0 size-[20px] transition-transform duration-300 ease-out group-hover:translate-x-[2px]" data-name="arrow icon">
-      <div className="absolute bg-white h-[2px] left-[2.5px] rounded-[3px] top-[9px] transition-all duration-300 ease-out w-[15px] group-hover:w-[16px]" data-name="Horizontal Divider" />
-      <div className="absolute flex items-center justify-center right-[2.61px] size-[7.778px] top-[3.11px]" style={{ "--transform-inner-width": "1185", "--transform-inner-height": "0" } as CSSProperties}>
-        <div className="flex-none rotate-45 transition-transform duration-300 ease-out group-hover:rotate-[40deg]">
-          <div className="bg-white h-[2px] relative rounded-bl-[10px] rounded-tl-[10px] rounded-tr-[2px] w-[9px]" data-name="Horizontal Divider" />
-        </div>
-      </div>
-      <div className="absolute bottom-[3.12px] flex items-center justify-center right-[2.61px] size-[7.778px]" style={{ "--transform-inner-width": "1185", "--transform-inner-height": "0" } as CSSProperties}>
-        <div className="-rotate-45 flex-none transition-transform duration-300 ease-out group-hover:-rotate-[40deg]">
-          <div className="bg-white h-[2px] relative rounded-bl-[10px] rounded-br-[2px] rounded-tl-[10px] w-[9px]" data-name="Horizontal Divider" />
-        </div>
-      </div>
-    </div>
+    <LucideArrow
+      direction="right"
+      size={22}
+      strokeWidth={2.25}
+      className="shrink-0 text-white transition-transform duration-300 ease-out group-hover:translate-x-[3px]"
+    />
   );
 }
 
 function Icon() {
   return (
-    <div className="bg-[#ff4d00] content-stretch flex items-center justify-center overflow-clip relative rounded-[30px] shrink-0 size-[32px]" data-name="icon">
+    <div className="bg-[#ff4d00] content-stretch flex items-center justify-center overflow-clip relative rounded-[999px] shrink-0 size-[48px] transition-transform duration-300 ease-out group-hover:scale-110 group-hover:shadow-[0px_6px_18px_-4px_rgba(255,77,0,0.55)]" data-name="icon">
       <ArrowIcon />
     </div>
   );
@@ -3215,17 +3149,17 @@ function LinkWhiteBigEmail() {
   return (
     <a
       href="mailto:dailydecimals@gmail.com"
-      className="bg-white block h-[52px] relative rounded-[32px] shrink-0 w-full group transition-shadow duration-300 ease-out hover:shadow-[0px_10px_24px_-14px_rgba(0,0,0,0.4)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff4d00]/50"
+      className="bg-white block cursor-pointer h-[68px] relative rounded-[40px] shrink-0 w-full group transition-all duration-300 ease-out shadow-[0px_10px_32px_-12px_rgba(255,77,0,0.28),0px_6px_20px_-10px_rgba(0,0,0,0.14)] ring-1 ring-black/[0.06] hover:scale-[1.03] hover:shadow-[0px_16px_40px_-12px_rgba(255,77,0,0.42),0px_10px_28px_-12px_rgba(0,0,0,0.2)] hover:ring-[#ff4d00]/30 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff4d00]/50"
       data-name="Link - White - Big email"
       aria-label="Email Daily Decimals for an audit"
     >
       <div className="flex flex-row items-center justify-center size-full">
-        <div className="content-stretch flex items-center justify-between pl-[22px] pr-[9px] relative size-full">
-          <div className="absolute bg-[rgba(255,255,255,0)] h-[52px] left-0 right-0 rounded-[32px] shadow-[0px_2px_1px_-1px_rgba(0,0,0,0.06)] top-0" data-name="Link - White - Big email:shadow" />
+        <div className="content-stretch flex items-center justify-between pl-[28px] pr-[10px] relative size-full">
+          <div className="absolute bg-[rgba(255,255,255,0)] h-[68px] left-0 right-0 rounded-[40px] shadow-[0px_2px_1px_-1px_rgba(0,0,0,0.06)] top-0" data-name="Link - White - Big email:shadow" />
           <ButtonName />
           <Icon />
-          <div className="absolute inset-0 rounded-[32px]" data-name="Border">
-            <div aria-hidden="true" className="absolute border border-[rgba(255,255,255,0.3)] border-solid inset-0 pointer-events-none rounded-[32px]" />
+          <div className="absolute inset-0 rounded-[40px]" data-name="Border">
+            <div aria-hidden="true" className="absolute border border-[rgba(255,255,255,0.3)] border-solid inset-0 pointer-events-none rounded-[40px]" />
           </div>
         </div>
       </div>
@@ -3235,7 +3169,7 @@ function LinkWhiteBigEmail() {
 
 function Button() {
   return (
-    <div className="content-stretch flex flex-col items-start min-w-[373.25px] relative shrink-0 w-[373.25px]" data-name="Button">
+    <div className="content-stretch flex flex-col items-center relative shrink-0 w-full max-w-[520px]" data-name="Button">
       <LinkWhiteBigEmail />
     </div>
   );
@@ -3243,7 +3177,7 @@ function Button() {
 
 function Buttoncontainer() {
   return (
-    <div data-about-cta className="content-stretch flex flex-[1_0_0] flex-col items-start min-w-px relative" data-name="buttoncontainer">
+    <div data-about-cta className="content-stretch flex flex-col items-center relative shrink-0 w-full max-w-[520px]" data-name="buttoncontainer">
       <Button />
     </div>
   );
@@ -3251,9 +3185,9 @@ function Buttoncontainer() {
 
 function Container52() {
   return (
-    <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-name="Container">
-      <div className="flex flex-col font-['Inter:Medium',sans-serif] font-medium justify-center leading-[0] not-italic relative shrink-0 text-[#828487] text-[14px] tracking-[-0.42px] whitespace-nowrap">
-        <p className="leading-[20px]">5 Slots are avaliable</p>
+    <div className="content-stretch flex flex-col items-center relative shrink-0 w-full" data-name="Container">
+      <div className="flex flex-col font-['Inter:Medium',sans-serif] font-medium justify-center leading-[0] not-italic relative shrink-0 text-[#828487] text-[17px] tracking-[-0.51px] whitespace-nowrap">
+        <p className="leading-[24px]">5 Slots are avaliable</p>
       </div>
     </div>
   );
@@ -3261,19 +3195,25 @@ function Container52() {
 
 function SlotsAreAvaliable() {
   return (
-    <div className="content-stretch flex flex-col items-start relative shrink-0 w-[125px]" data-name="Slots are avaliable">
+    <div className="content-stretch flex flex-col items-center relative shrink-0" data-name="Slots are avaliable">
       <Container52 />
     </div>
   );
 }
 
 function GreenRed() {
-  return <div className="bg-[#09c300] relative rounded-[10px] shrink-0 size-[8px]" data-name="green/red" />;
+  return (
+    <div className="relative flex shrink-0 items-center justify-center size-[16px]" data-name="green/red" aria-hidden="true">
+      <span className="about-availability-pulse-ring absolute inset-0 rounded-full bg-[#09c300]/35" />
+      <span className="about-availability-pulse-ring about-availability-pulse-ring--delayed absolute inset-0 rounded-full bg-[#09c300]/22" />
+      <span className="about-availability-pulse-core relative size-[11px] rounded-full bg-[#09c300] shadow-[0_0_10px_rgba(9,195,0,0.5)]" />
+    </div>
+  );
 }
 
 function Avaliability() {
   return (
-    <div className="content-stretch flex gap-[10px] items-center overflow-clip relative shrink-0 w-full" data-name="avaliability">
+    <div className="content-stretch flex gap-[12px] items-center relative shrink-0 w-full" data-name="avaliability">
       <SlotsAreAvaliable />
       <GreenRed />
     </div>
@@ -3282,7 +3222,7 @@ function Avaliability() {
 
 function Avaliablecontainer() {
   return (
-    <div data-about-slots className="content-stretch flex flex-[1_0_0] flex-col items-start min-w-px relative" data-name="avaliablecontainer">
+    <div data-about-slots className="content-stretch flex flex-col items-center relative shrink-0" data-name="avaliablecontainer">
       <Avaliability />
     </div>
   );
@@ -3290,11 +3230,9 @@ function Avaliablecontainer() {
 
 function Additional() {
   return (
-    <div className="content-stretch flex gap-[30px] items-center justify-center max-w-[1840px] relative shrink-0 w-full" data-name="additional">
-      <div className="flex-[1_0_0] h-[16px] min-h-[16px] min-w-px relative" data-name="-gap-" />
+    <div className="content-stretch flex flex-wrap items-center justify-center gap-x-[30px] gap-y-[16px] max-w-[1840px] relative shrink-0 w-full" data-name="additional">
       <Buttoncontainer />
       <Avaliablecontainer />
-      <div className="flex-[1_0_0] h-[16px] min-h-[16px] min-w-px relative" data-name="-gap-" />
     </div>
   );
 }
@@ -3329,7 +3267,7 @@ export function AboutSectionFrame() {
       className="-translate-x-1/2 absolute content-stretch flex flex-col gap-[40px] items-center left-[calc(50%+0.5px)]"
       style={{ top: sectionLayout.about }}
     >
-      <div className="flex flex-col font-['Inter:Medium',sans-serif] font-medium justify-center leading-[0] min-w-full not-italic relative shrink-0 text-[#ff4d00] text-[24px] text-center tracking-[-1.92px] w-[min-content]">
+      <div className="type-eyebrow text-center flex flex-col justify-center leading-[0] min-w-full relative shrink-0 w-[min-content]">
         <p data-about-hey className="leading-[40px]">( Hey.. ❤️ )</p>
       </div>
       <SectionAbout />
@@ -3402,7 +3340,7 @@ function Container56() {
 function Container57() {
   return (
     <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-name="Container">
-      <div className="flex flex-col font-['Cal_Sans:Regular',sans-serif] justify-center leading-[0] not-italic relative shrink-0 text-[#ff4d00] text-[128px] whitespace-nowrap">
+      <div className="type-display-xl flex flex-col justify-center leading-[0] relative shrink-0 whitespace-nowrap">
         <p className="leading-[128px]">Web Design</p>
       </div>
     </div>
@@ -3471,7 +3409,7 @@ function Container58() {
 function Container59() {
   return (
     <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-name="Container">
-      <div className="flex flex-col font-['Cal_Sans:Regular',sans-serif] justify-center leading-[0] not-italic relative shrink-0 text-[#ff4d00] text-[128px] whitespace-nowrap">
+      <div className="type-display-xl flex flex-col justify-center leading-[0] relative shrink-0 whitespace-nowrap">
         <p className="leading-[128px]">Web D Design</p>
       </div>
     </div>
@@ -3711,19 +3649,23 @@ function SectionMaskGroup1({ phrase }: { phrase: string }) {
   );
 }
 
-function Container53({ phrase }: { phrase: string }) {
+function ServiceBackgroundMarquee({ phrase }: { phrase: string }) {
   return (
-    <div className="-translate-x-1/2 absolute content-stretch flex flex-col h-[140px] items-start justify-center left-[calc(50%+13.5px)] top-[582px] w-[1667px]" data-name="Container">
+    <div
+      className="pointer-events-none -translate-x-1/2 absolute content-stretch flex flex-col h-[140px] items-start justify-center left-[calc(50%+13.5px)] top-[582px] w-[1667px]"
+      data-name="Container"
+      aria-hidden
+    >
       <SectionMaskGroup1 phrase={phrase} />
       <div
-        className="absolute inset-y-[-2px] left-0 w-[132px] pointer-events-none z-10"
+        className="absolute inset-y-[-2px] left-0 z-10 w-[132px]"
         style={{
           background:
             "linear-gradient(to right, rgba(240,240,240,1) 0%, rgba(240,240,240,0.86) 42%, rgba(240,240,240,0.48) 74%, rgba(240,240,240,0) 100%)",
         }}
       />
       <div
-        className="absolute inset-y-[-2px] right-0 w-[132px] pointer-events-none z-10"
+        className="absolute inset-y-[-2px] right-0 z-10 w-[132px]"
         style={{
           background:
             "linear-gradient(to left, rgba(240,240,240,1) 0%, rgba(240,240,240,0.86) 42%, rgba(240,240,240,0.48) 74%, rgba(240,240,240,0) 100%)",
@@ -3733,127 +3675,14 @@ function Container53({ phrase }: { phrase: string }) {
   );
 }
 
-function Container66() {
-  return (
-    <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-name="Container">
-      <div
-        data-services-subtitle
-        className="flex flex-col font-['Inter:Regular',sans-serif] font-normal justify-center leading-[0] not-italic relative shrink-0 text-[#5c5c5c] text-[20px] tracking-[-0.14px] w-full"
-      >
-        <p className="leading-[20px]">(Services)</p>
-      </div>
-    </div>
-  );
-}
-
-function Blur() {
-  return (
-    <div data-services-char className="absolute blur-[0px] content-stretch flex items-start left-0 top-[-0.5px]" data-name="Blur">
-      <div className="flex flex-col font-['Cal_Sans:Regular',sans-serif] justify-center leading-[0] not-italic relative shrink-0 text-[#131313] text-[64px] whitespace-nowrap">
-        <p className="leading-[68px]">W</p>
-      </div>
-    </div>
-  );
-}
-
-function Blur1() {
-  return (
-    <div data-services-char className="absolute blur-[0px] content-stretch flex items-start left-[66.83px] top-[-0.5px]" data-name="Blur">
-      <div className="flex flex-col font-['Cal_Sans:Regular',sans-serif] justify-center leading-[0] not-italic relative shrink-0 text-[#131313] text-[64px] whitespace-nowrap">
-        <p className="leading-[68px]">h</p>
-      </div>
-    </div>
-  );
-}
-
-function Blur2() {
-  return (
-    <div data-services-char className="absolute blur-[0px] content-stretch flex items-start left-[103px] top-[-0.5px]" data-name="Blur">
-      <div className="flex flex-col font-['Cal_Sans:Regular',sans-serif] justify-center leading-[0] not-italic relative shrink-0 text-[#131313] text-[64px] whitespace-nowrap">
-        <p className="leading-[68px]">a</p>
-      </div>
-    </div>
-  );
-}
-
-function Blur3() {
-  return (
-    <div data-services-char className="absolute blur-[0px] content-stretch flex items-start left-[142.44px] top-[-0.5px]" data-name="Blur">
-      <div className="flex flex-col font-['Cal_Sans:Regular',sans-serif] justify-center leading-[0] not-italic relative shrink-0 text-[#131313] text-[64px] whitespace-nowrap">
-        <p className="leading-[68px]">t</p>
-      </div>
-    </div>
-  );
-}
-
-function Blur4() {
-  return (
-    <div data-services-char className="absolute blur-[0px] content-stretch flex items-start left-[173.94px] top-[-0.5px]" data-name="Blur">
-      <div className="flex flex-col font-['Cal_Sans:Regular',sans-serif] justify-center leading-[0] not-italic relative shrink-0 text-[#131313] text-[64px] whitespace-nowrap">
-        <p className="leading-[68px]">w</p>
-      </div>
-    </div>
-  );
-}
-
-function Blur5() {
-  return (
-    <div data-services-char className="absolute blur-[0px] content-stretch flex items-start left-[224.89px] top-[-0.5px]" data-name="Blur">
-      <div className="flex flex-col font-['Cal_Sans:Regular',sans-serif] justify-center leading-[0] not-italic relative shrink-0 text-[#131313] text-[64px] whitespace-nowrap">
-        <p className="leading-[68px]">e</p>
-      </div>
-    </div>
-  );
-}
-
-function Blur6() {
-  return (
-    <div data-services-char className="absolute blur-[0px] content-stretch flex items-start left-[272px] top-[-0.5px]" data-name="Blur">
-      <div className="flex flex-col font-['Cal_Sans:Regular',sans-serif] justify-center leading-[0] not-italic relative shrink-0 text-[#131313] text-[64px] whitespace-nowrap">
-        <p className="leading-[68px]">d</p>
-      </div>
-    </div>
-  );
-}
-
-function Blur7() {
-  return (
-    <div data-services-char className="absolute blur-[0px] content-stretch flex items-start left-[311.44px] top-[-0.5px]" data-name="Blur">
-      <div className="flex flex-col font-['Cal_Sans:Regular',sans-serif] justify-center leading-[0] not-italic relative shrink-0 text-[#131313] text-[64px] whitespace-nowrap">
-        <p className="leading-[68px]">o</p>
-      </div>
-    </div>
-  );
-}
-
-function Heading1() {
-  return (
-    <div className="h-[68px] relative shrink-0 w-full" data-name="Heading 2">
-      <Blur />
-      <Blur1 />
-      <Blur2 />
-      <Blur3 />
-      <Blur4 />
-      <Blur5 />
-      <Blur6 />
-      <Blur7 />
-    </div>
-  );
-}
-
 function TopHeader() {
-  return (
-    <div className="content-stretch flex flex-col gap-[16px] items-start overflow-clip relative shrink-0 w-[1128px]" data-name="Top → Header">
-      <Container66 />
-      <Heading1 />
-    </div>
-  );
+  return <ServicesSectionHeader />;
 }
 
 function Container70() {
   return (
     <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-name="Container">
-      <div className="flex flex-col font-['Inter:Medium',sans-serif] font-medium justify-center leading-[0] not-italic relative shrink-0 text-[24px] text-white tracking-[-0.14px] whitespace-nowrap">
+      <div className="type-title flex flex-col justify-center leading-[0] relative shrink-0 text-white whitespace-nowrap">
         <p className="leading-[20px]">Brand Design</p>
       </div>
     </div>
@@ -3897,7 +3726,7 @@ function LeftDot() {
 function Container73() {
   return (
     <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-name="Container">
-      <div className="flex flex-col font-['Inter:Medium',sans-serif] font-medium justify-center leading-[0] not-italic relative shrink-0 text-[#5c5c5c] text-[24px] tracking-[-0.14px] whitespace-nowrap">
+      <div className="type-title flex flex-col justify-center leading-[0] relative shrink-0 text-ink-subtle whitespace-nowrap">
         <p className="leading-[20px]">Service Name</p>
       </div>
     </div>
@@ -3943,7 +3772,7 @@ function LeftDot1() {
 function Container76() {
   return (
     <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-name="Container">
-      <div className="flex flex-col font-['Inter:Medium',sans-serif] font-medium justify-center leading-[0] not-italic relative shrink-0 text-[#5c5c5c] text-[24px] tracking-[-0.14px] whitespace-nowrap">
+      <div className="type-title flex flex-col justify-center leading-[0] relative shrink-0 text-ink-subtle whitespace-nowrap">
         <p className="leading-[20px]">Service Name</p>
       </div>
     </div>
@@ -3989,7 +3818,7 @@ function LeftDot2() {
 function Container79() {
   return (
     <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-name="Container">
-      <div className="flex flex-col font-['Inter:Medium',sans-serif] font-medium justify-center leading-[0] not-italic relative shrink-0 text-[#5c5c5c] text-[24px] tracking-[-0.14px] whitespace-nowrap">
+      <div className="type-title flex flex-col justify-center leading-[0] relative shrink-0 text-ink-subtle whitespace-nowrap">
         <p className="leading-[20px]">Service Name</p>
       </div>
     </div>
@@ -4035,7 +3864,7 @@ function LeftDot3() {
 function Container82() {
   return (
     <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-name="Container">
-      <div className="flex flex-col font-['Inter:Medium',sans-serif] font-medium justify-center leading-[0] not-italic relative shrink-0 text-[#5c5c5c] text-[24px] tracking-[-0.14px] whitespace-nowrap">
+      <div className="type-title flex flex-col justify-center leading-[0] relative shrink-0 text-ink-subtle whitespace-nowrap">
         <p className="leading-[20px]">Service Name</p>
       </div>
     </div>
@@ -4110,7 +3939,7 @@ function Tabs({
   }, [selectedTab]);
 
   return (
-    <div className="mx-auto pt-[32px] relative shrink-0 w-full max-w-[1100px]" data-name="Tabs">
+    <div className="mx-auto pt-[32px] relative shrink-0 w-full max-w-[1180px]" data-name="Tabs">
       <div className="flex items-center justify-center w-full">
         <div
           ref={tabsTrackRef}
@@ -4143,7 +3972,7 @@ function Tabs({
               type="button"
               onClick={() => onSelect(index)}
               aria-pressed={selected}
-              className="group relative z-[1] inline-flex h-[52px] min-w-[196px] appearance-none cursor-pointer items-center justify-center rounded-[999px] border border-transparent bg-transparent px-[18px] outline-none focus-visible:ring-2 focus-visible:ring-[#ff4d00]/40"
+              className="group relative z-[1] inline-flex h-[52px] min-w-[132px] appearance-none cursor-pointer items-center justify-center rounded-[999px] border border-transparent bg-transparent px-[18px] outline-none focus-visible:ring-2 focus-visible:ring-[#ff4d00]/40"
               data-name="Service Tab"
             >
               <span
@@ -4210,7 +4039,7 @@ function Container83({ service }: { service: ServiceContent }) {
 
   return (
     <div
-      className="content-stretch flex flex-[1_0_0] flex-col h-[368px] items-start justify-center min-w-px overflow-clip relative"
+      className="content-stretch flex flex-[1_0_0] flex-col h-[520px] items-start justify-center min-w-px overflow-clip relative"
       data-name="Container"
       style={lottieBg ? { backgroundColor: lottieBg } : undefined}
     >
@@ -4222,7 +4051,7 @@ function Container83({ service }: { service: ServiceContent }) {
 function Border1() {
   return (
     <div className="absolute content-stretch flex flex-col inset-px items-start overflow-clip rounded-[24px]" data-name="Border">
-      <div className="flex-[1_0_0] min-h-px relative rounded-[24px] w-[550px]" data-name="Border">
+      <div className="flex-[1_0_0] min-h-px relative rounded-[24px] w-[718px]" data-name="Border">
         <div aria-hidden="true" className="absolute border border-[rgba(255,255,255,0.1)] border-solid inset-0 pointer-events-none rounded-[24px]" />
       </div>
     </div>
@@ -4244,16 +4073,16 @@ function ImageBox({ service }: { service: ServiceContent }) {
 function Paragraph({ service }: { service: ServiceContent }) {
   return (
     <div
-      className="font-['Inter:Regular',sans-serif] font-normal h-[40px] leading-[0] not-italic relative shrink-0 text-[#131313] text-[20px] text-center tracking-[-0.14px] w-[360px] whitespace-nowrap"
+      className="type-lead text-ink flex flex-col gap-[4px] items-center max-w-[520px] text-center"
       data-name="Paragraph"
       data-services-paragraph
     >
-      <div className="-translate-x-1/2 -translate-y-1/2 absolute flex flex-col justify-center left-[calc(50%-0.42px)] top-[9.5px]" data-services-paragraph-line>
-        <p className="leading-[20px]">{service.description[0]}</p>
-      </div>
-      <div className="-translate-x-1/2 -translate-y-1/2 absolute flex flex-col justify-center left-[calc(50%-0.06px)] top-[35.5px]" data-services-paragraph-line>
-        <p className="leading-[20px]">{service.description[1]}</p>
-      </div>
+      <p className="leading-[20px]" data-services-paragraph-line>
+        {service.description[0]}
+      </p>
+      <p className="leading-[20px]" data-services-paragraph-line>
+        {service.description[1]}
+      </p>
     </div>
   );
 }
@@ -4442,7 +4271,7 @@ function Tags({ service }: { service: ServiceContent }) {
 
 function Content({ service }: { service: ServiceContent }) {
   return (
-    <div className="content-stretch flex flex-col gap-[40px] items-center max-w-[552px] relative shrink-0 w-[552px]" data-name="Content">
+    <div className="content-stretch flex flex-col gap-[40px] items-center max-w-[720px] relative shrink-0 w-[720px]" data-name="Content">
       <ImageBox service={service} />
       <Paragraph service={service} />
       <Tags service={service} />
@@ -4593,11 +4422,11 @@ export function ServicesSectionFrame() {
       ref={sectionRef}
       id="services"
       data-services-section
-      className="-translate-x-1/2 absolute content-stretch flex flex-col items-center justify-center left-1/2 max-w-[1920px] overflow-clip px-[64px] w-[1728px]"
+      className="-translate-x-1/2 absolute content-stretch flex flex-col items-center justify-center left-1/2 max-w-[1920px] overflow-visible px-[64px] w-[1728px]"
       style={{ top: sectionLayout.services }}
       data-name="Services-Section"
     >
-      <Container53 phrase={selectedService.backgroundPhrase} />
+      <ServiceBackgroundMarquee phrase={selectedService.backgroundPhrase} />
       <Container65 selectedTab={selectedTab} onSelect={setSelectedTab} />
     </div>
   );
@@ -4642,7 +4471,7 @@ function OverlayGradient() {
 function HowWeDoItHeading() {
   return (
     <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-name="HOW WE DO IT → Heading 2">
-      <div className="flex flex-col font-['Inter:Bold',sans-serif] font-bold justify-center leading-[0] not-italic relative shrink-0 text-[32px] text-white tracking-[-0.32px] w-full">
+      <div className="type-eyebrow-inverse flex flex-col justify-center leading-[0] relative shrink-0 w-full">
         <p className="leading-[20px]">OUR METHODOLOGY</p>
       </div>
     </div>
@@ -4652,7 +4481,7 @@ function HowWeDoItHeading() {
 function Container90() {
   return (
     <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-name="Container">
-      <div className="flex flex-col font-['Inter:Medium',sans-serif] font-medium justify-center leading-[0] not-italic relative shrink-0 text-[#828487] text-[20px] tracking-[-0.48px] w-[370px]">
+      <div className="type-lead flex flex-col justify-center leading-[0] relative shrink-0 w-[370px]">
         <p className="leading-[22px]" data-process-subtitle>
           Our agency follows a streamlined process to deliver exceptional results.
         </p>
@@ -4679,9 +4508,8 @@ function TextContainer() {
 
 function Blockslogan() {
   return (
-    <div className="content-stretch flex flex-col gap-[32px] items-start max-w-[1920px] overflow-clip pt-[40px] relative shrink-0 w-full" data-name="Blockslogan">
-      <HowWeDoItHeading />
-      <TextContainer />
+    <div className="relative w-full shrink-0 overflow-visible" data-name="Blockslogan">
+      <ProcessSectionHeader />
     </div>
   );
 }
@@ -4689,7 +4517,7 @@ function Blockslogan() {
 function TheProcessHeading() {
   return (
     <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-name="The Process: * → Heading 1">
-      <div className="flex flex-col font-['Inter:Semi_Bold',sans-serif] font-semibold justify-center leading-[0] not-italic relative shrink-0 text-[72px] text-white tracking-[-3.6px] w-full">
+      <div className="type-display-inverse flex flex-col justify-center leading-[0] relative shrink-0 w-full">
         <p className="leading-[80px]" data-process-title>
           Our Process: *
         </p>
@@ -4709,7 +4537,7 @@ function Header1() {
 function Container92() {
   return (
     <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-name="Container">
-      <div className="flex flex-col font-['Inter:Regular',sans-serif] font-normal justify-center leading-[0] not-italic relative shrink-0 text-[#ff4d00] text-[16px] tracking-[-0.48px] w-full">
+      <div className="type-kicker flex flex-col justify-center leading-[0] relative shrink-0 text-brand normal-case tracking-[-0.03em] w-full">
         <p className="leading-[16px]">01.</p>
       </div>
     </div>
@@ -4754,7 +4582,7 @@ function Illustration() {
 function Heading7() {
   return (
     <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-name="Heading 4">
-      <div className="flex flex-col font-['Inter:Medium',sans-serif] font-medium justify-center leading-[0] not-italic relative shrink-0 text-[24px] text-white tracking-[-0.72px] w-full">
+      <div className="type-title flex flex-col justify-center leading-[0] relative shrink-0 text-white w-full">
         <p className="leading-[32px]">Discovery</p>
       </div>
     </div>
@@ -4772,7 +4600,7 @@ function TechSpecifications() {
 function Container93() {
   return (
     <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-name="Container">
-      <div className="flex flex-col font-['Inter:Medium',sans-serif] font-medium justify-center leading-[0] not-italic relative shrink-0 text-[#b3b3b3] text-[14px] tracking-[-0.42px] w-full">
+      <div className="type-body flex flex-col justify-center leading-[0] relative shrink-0 text-[#b3b3b3] text-[0.875rem] w-full">
         <p className="leading-[20px]">We immerse ourselves in your brand, audience, and goals.</p>
       </div>
     </div>
@@ -4828,7 +4656,7 @@ function Container91() {
 function Container95() {
   return (
     <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-name="Container">
-      <div className="flex flex-col font-['Inter:Regular',sans-serif] font-normal justify-center leading-[0] not-italic relative shrink-0 text-[#ff4d00] text-[16px] tracking-[-0.48px] w-full">
+      <div className="type-kicker flex flex-col justify-center leading-[0] relative shrink-0 text-brand normal-case tracking-[-0.03em] w-full">
         <p className="leading-[16px]">02.</p>
       </div>
     </div>
@@ -4873,7 +4701,7 @@ function Illustration1() {
 function Heading8() {
   return (
     <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-name="Heading 4">
-      <div className="flex flex-col font-['Inter:Medium',sans-serif] font-medium justify-center leading-[0] not-italic relative shrink-0 text-[24px] text-white tracking-[-0.72px] w-full">
+      <div className="type-title flex flex-col justify-center leading-[0] relative shrink-0 text-white w-full">
         <p className="leading-[32px]">Ideation</p>
       </div>
     </div>
@@ -4891,7 +4719,7 @@ function TechSpecifications1() {
 function Container96() {
   return (
     <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-name="Container">
-      <div className="flex flex-col font-['Inter:Medium',sans-serif] font-medium justify-center leading-[0] not-italic relative shrink-0 text-[#b3b3b3] text-[14px] tracking-[-0.42px] w-full">
+      <div className="type-body flex flex-col justify-center leading-[0] relative shrink-0 text-[#b3b3b3] text-[0.875rem] w-full">
         <p className="leading-[20px]">We brainstorm creative concepts and strategies tailored to your needs.</p>
       </div>
     </div>
@@ -4947,7 +4775,7 @@ function Container94() {
 function Container98() {
   return (
     <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-name="Container">
-      <div className="flex flex-col font-['Inter:Regular',sans-serif] font-normal justify-center leading-[0] not-italic relative shrink-0 text-[#ff4d00] text-[16px] tracking-[-0.48px] w-full">
+      <div className="type-kicker flex flex-col justify-center leading-[0] relative shrink-0 text-brand normal-case tracking-[-0.03em] w-full">
         <p className="leading-[16px]">03.</p>
       </div>
     </div>
@@ -4992,7 +4820,7 @@ function Illustration2() {
 function Heading9() {
   return (
     <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-name="Heading 4">
-      <div className="flex flex-col font-['Inter:Medium',sans-serif] font-medium justify-center leading-[0] not-italic relative shrink-0 text-[24px] text-white tracking-[-0.72px] w-full">
+      <div className="type-title flex flex-col justify-center leading-[0] relative shrink-0 text-white w-full">
         <p className="leading-[32px]">Planning</p>
       </div>
     </div>
@@ -5010,7 +4838,7 @@ function TechSpecifications2() {
 function Container99() {
   return (
     <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-name="Container">
-      <div className="flex flex-col font-['Inter:Medium',sans-serif] font-medium justify-center leading-[0] not-italic relative shrink-0 text-[#b3b3b3] text-[14px] tracking-[-0.42px] w-full">
+      <div className="type-body flex flex-col justify-center leading-[0] relative shrink-0 text-[#b3b3b3] text-[0.875rem] w-full">
         <p className="leading-[20px]">We develop a detailed roadmap, timeline, and resource allocation.</p>
       </div>
     </div>
@@ -5066,7 +4894,7 @@ function Container97() {
 function Container101() {
   return (
     <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-name="Container">
-      <div className="flex flex-col font-['Inter:Regular',sans-serif] font-normal justify-center leading-[0] not-italic relative shrink-0 text-[#ff4d00] text-[16px] tracking-[-0.48px] w-full">
+      <div className="type-kicker flex flex-col justify-center leading-[0] relative shrink-0 text-brand normal-case tracking-[-0.03em] w-full">
         <p className="leading-[16px]">04.</p>
       </div>
     </div>
@@ -5111,7 +4939,7 @@ function Illustration3() {
 function Heading10() {
   return (
     <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-name="Heading 4">
-      <div className="flex flex-col font-['Inter:Medium',sans-serif] font-medium justify-center leading-[0] not-italic relative shrink-0 text-[24px] text-white tracking-[-0.72px] w-full">
+      <div className="type-title flex flex-col justify-center leading-[0] relative shrink-0 text-white w-full">
         <p className="leading-[32px]">Execution</p>
       </div>
     </div>
@@ -5129,7 +4957,7 @@ function TechSpecifications3() {
 function Container102() {
   return (
     <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-name="Container">
-      <div className="flex flex-col font-['Inter:Medium',sans-serif] font-medium justify-center leading-[0] not-italic relative shrink-0 text-[#b3b3b3] text-[14px] tracking-[-0.42px] w-full">
+      <div className="type-body flex flex-col justify-center leading-[0] relative shrink-0 text-[#b3b3b3] text-[0.875rem] w-full">
         <p className="leading-[20px]">Our team brings your vision to life with precision and expertise.</p>
       </div>
     </div>
@@ -5185,7 +5013,7 @@ function Container100() {
 function Container104() {
   return (
     <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-name="Container">
-      <div className="flex flex-col font-['Inter:Regular',sans-serif] font-normal justify-center leading-[0] not-italic relative shrink-0 text-[#ff4d00] text-[16px] tracking-[-0.48px] w-full">
+      <div className="type-kicker flex flex-col justify-center leading-[0] relative shrink-0 text-brand normal-case tracking-[-0.03em] w-full">
         <p className="leading-[16px]">05.</p>
       </div>
     </div>
@@ -5230,7 +5058,7 @@ function Illustration4() {
 function Heading11() {
   return (
     <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-name="Heading 4">
-      <div className="flex flex-col font-['Inter:Medium',sans-serif] font-medium justify-center leading-[0] not-italic relative shrink-0 text-[24px] text-white tracking-[-0.72px] w-full">
+      <div className="type-title flex flex-col justify-center leading-[0] relative shrink-0 text-white w-full">
         <p className="leading-[32px]">Optimization</p>
       </div>
     </div>
@@ -5248,7 +5076,7 @@ function TechSpecifications4() {
 function Container105() {
   return (
     <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-name="Container">
-      <div className="flex flex-col font-['Inter:Medium',sans-serif] font-medium justify-center leading-[0] not-italic relative shrink-0 text-[#b3b3b3] text-[14px] tracking-[-0.42px] w-full">
+      <div className="type-body flex flex-col justify-center leading-[0] relative shrink-0 text-[#b3b3b3] text-[0.875rem] w-full">
         <p className="leading-[20px]">We continuously monitor, analyze, and refine our approach for peak performance.</p>
       </div>
     </div>
@@ -5304,7 +5132,7 @@ function Container103() {
 function Container107() {
   return (
     <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-name="Container">
-      <div className="flex flex-col font-['Inter:Regular',sans-serif] font-normal justify-center leading-[0] not-italic relative shrink-0 text-[#ff4d00] text-[16px] tracking-[-0.48px] w-full">
+      <div className="type-kicker flex flex-col justify-center leading-[0] relative shrink-0 text-brand normal-case tracking-[-0.03em] w-full">
         <p className="leading-[16px]">06.</p>
       </div>
     </div>
@@ -5349,7 +5177,7 @@ function Illustration5() {
 function Heading12() {
   return (
     <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-name="Heading 4">
-      <div className="flex flex-col font-['Inter:Medium',sans-serif] font-medium justify-center leading-[0] not-italic relative shrink-0 text-[24px] text-white tracking-[-0.72px] w-full">
+      <div className="type-title flex flex-col justify-center leading-[0] relative shrink-0 text-white w-full">
         <p className="leading-[32px]">Delivery</p>
       </div>
     </div>
@@ -5367,7 +5195,7 @@ function TechSpecifications5() {
 function Container108() {
   return (
     <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-name="Container">
-      <div className="flex flex-col font-['Inter:Medium',sans-serif] font-medium justify-center leading-[0] not-italic relative shrink-0 text-[#b3b3b3] text-[14px] tracking-[-0.42px] w-full">
+      <div className="type-body flex flex-col justify-center leading-[0] relative shrink-0 text-[#b3b3b3] text-[0.875rem] w-full">
         <p className="leading-[20px]">We provide ongoing support and maintenance to ensure lasting success.</p>
       </div>
     </div>
@@ -5423,7 +5251,7 @@ function Container106() {
 function Container110() {
   return (
     <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-name="Container">
-      <div className="flex flex-col font-['Inter:Regular',sans-serif] font-normal justify-center leading-[0] not-italic relative shrink-0 text-[#ff4d00] text-[16px] tracking-[-0.48px] w-full">
+      <div className="type-kicker flex flex-col justify-center leading-[0] relative shrink-0 text-brand normal-case tracking-[-0.03em] w-full">
         <p className="leading-[16px]">07.</p>
       </div>
     </div>
@@ -5468,7 +5296,7 @@ function Illustration6() {
 function Heading13() {
   return (
     <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-name="Heading 4">
-      <div className="flex flex-col font-['Inter:Medium',sans-serif] font-medium justify-center leading-[0] not-italic relative shrink-0 text-[24px] text-white tracking-[-0.72px] w-full">
+      <div className="type-title flex flex-col justify-center leading-[0] relative shrink-0 text-white w-full">
         <p className="leading-[32px]">Analysis</p>
       </div>
     </div>
@@ -5486,7 +5314,7 @@ function TechSpecifications6() {
 function Container111() {
   return (
     <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-name="Container">
-      <div className="flex flex-col font-['Inter:Medium',sans-serif] font-medium justify-center leading-[0] not-italic relative shrink-0 text-[#b3b3b3] text-[14px] tracking-[-0.42px] w-full">
+      <div className="type-body flex flex-col justify-center leading-[0] relative shrink-0 text-[#b3b3b3] text-[0.875rem] w-full">
         <p className="leading-[20px]">We analyze the results and make improvements for future projects.</p>
       </div>
     </div>
@@ -5541,8 +5369,7 @@ function Container109() {
 
 function Processes() {
   return (
-    <div className="h-[850.97px] max-w-[1920px] relative shrink-0 w-full" data-name="Processes" data-process-cards>
-      <Header1 />
+    <div className="relative mx-auto h-[850.97px] w-full max-w-[1600px] shrink-0 origin-top" data-name="Processes" data-process-cards>
       <Container91 />
       <Container94 />
       <Container97 />
@@ -5607,7 +5434,7 @@ function Container112() {
 function Footnote() {
   return (
     <div
-      className="absolute bottom-0 left-[1437px] content-stretch flex flex-col items-start overflow-clip pt-px w-[434.25px]"
+      className="absolute bottom-[24px] left-[1437px] content-stretch flex flex-col items-start overflow-clip pt-px w-[434.25px]"
       data-name="footnote"
       data-process-footnote
     >
@@ -5618,10 +5445,16 @@ function Footnote() {
 
 function SectionAllprocess() {
   return (
-    <div className="relative shrink-0 w-full" data-name="Section - Allprocess">
-      <div className="flex flex-col items-center justify-center size-full" data-process-sticky-shell>
-        <div className="content-stretch flex flex-col items-center justify-center pb-[140px] px-[42px] relative size-full">
-          <Blockslogan />
+    <div className="relative flex h-full min-h-0 w-full flex-col" data-name="Section - Allprocess">
+      <div
+        className="relative z-10 flex h-full min-h-0 w-full flex-col justify-start gap-[clamp(8px,1.5vh,20px)] px-[64px] pt-[clamp(16px,2.5vh,36px)] pb-[clamp(40px,5.5vh,72px)]"
+        data-process-sticky-shell
+      >
+        <Blockslogan />
+        <div
+          data-process-cards-shell
+          className="relative flex w-full shrink-0 items-start justify-center overflow-visible"
+        >
           <Processes />
         </div>
       </div>
@@ -5632,7 +5465,7 @@ function SectionAllprocess() {
 export function ProcessSectionFrame() {
   return (
     <div
-      className="relative flex w-full flex-col items-center justify-center overflow-clip bg-[#f1f1f1] px-[32px]"
+      className="relative flex h-full min-h-0 w-full flex-col overflow-visible bg-[#0a0a0a]"
       data-name="Process"
       data-process-section
     >
@@ -5646,7 +5479,7 @@ export function ProcessSectionFrame() {
 function OwrClientsSayHeading() {
   return (
     <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-name="OWR CLIENTS SAY → Heading 2">
-      <div className="flex flex-col font-['Inter:Bold',sans-serif] font-bold justify-center leading-[0] not-italic relative shrink-0 text-[24px] text-black tracking-[-0.32px] w-full">
+      <div className="type-eyebrow-neutral flex flex-col justify-center leading-[0] relative shrink-0 w-full">
         <p className="leading-[20px]">WHAT CLIENTS ARE SAYING</p>
       </div>
     </div>
@@ -5656,7 +5489,7 @@ function OwrClientsSayHeading() {
 function Container115() {
   return (
     <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-name="Container">
-      <div className="flex flex-col font-['Inter:Medium',sans-serif] font-medium justify-center leading-[0] not-italic relative shrink-0 text-[#828487] text-[20px] tracking-[-0.48px] w-[435px]">
+      <div className="type-lead flex flex-col justify-center leading-[0] relative shrink-0 w-[435px]">
         <p className="leading-[22px]">{`Our clients' feedback fuels our drive for excellence.`}</p>
       </div>
     </div>
@@ -5717,7 +5550,7 @@ function Avatars() {
 function Container118() {
   return (
     <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-name="Container">
-      <div className="flex flex-col font-['Inter:Semi_Bold',sans-serif] font-semibold justify-center leading-[0] not-italic relative shrink-0 text-[16px] text-black tracking-[-0.48px] whitespace-nowrap">
+      <div className="type-body-md flex flex-col justify-center leading-[0] relative shrink-0 font-semibold whitespace-nowrap">
         <p className="leading-[22px]">Anya Petrova</p>
       </div>
     </div>
@@ -5735,7 +5568,7 @@ function Container117() {
 function Container120() {
   return (
     <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-name="Container">
-      <div className="flex flex-col font-['Inter:Medium',sans-serif] font-medium justify-center leading-[0] not-italic relative shrink-0 text-[#828487] text-[16px] tracking-[-0.48px] w-[219px]">
+      <div className="type-caption flex flex-col justify-center leading-[0] relative shrink-0 w-[219px]">
         <p className="leading-[22px]">CEO, Petrova Industries</p>
       </div>
     </div>
@@ -5807,7 +5640,7 @@ function Container121() {
 function Container123() {
   return (
     <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-name="Container">
-      <div className="flex flex-col font-['Inter:Semi_Bold',sans-serif] font-semibold justify-center leading-[0] not-italic relative shrink-0 text-[42px] text-black tracking-[-1.26px] w-full">
+      <div className="type-quote flex flex-col justify-center leading-[0] relative shrink-0 w-full">
         <p className="leading-[52px]">Their innovative strategies transformed our online presence and boosted sales. A game-changer!</p>
       </div>
     </div>
@@ -5837,7 +5670,7 @@ function TestimonialText() {
 function Heading14() {
   return (
     <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-name="Heading 4">
-      <div className="flex flex-col font-['Inter:Medium',sans-serif] font-medium justify-center leading-[0] not-italic relative shrink-0 text-[#828487] text-[24px] tracking-[-0.72px] w-full">
+      <div className="type-lead flex flex-col justify-center leading-[0] relative shrink-0 w-full">
         <p className="leading-[32px]">Petrova Industries sought increased brand awareness. We delivered a targeted campaign that exceeded expectations.</p>
       </div>
     </div>
@@ -5880,21 +5713,7 @@ function Testimonials() {
 }
 
 function ArrowIcon1() {
-  return (
-    <div className="min-h-[20px] min-w-[20px] relative shrink-0 size-[20px]" data-name="arrow icon">
-      <div className="absolute bg-black h-[2px] left-px rounded-[3px] top-[9px] w-[19px]" data-name="Horizontal Divider" />
-      <div className="absolute flex items-center justify-center left-[0.91px] size-[9.192px] top-[1.41px]" style={{ "--transform-inner-width": "1185", "--transform-inner-height": "0" } as CSSProperties}>
-        <div className="flex-none rotate-135">
-          <div className="bg-black h-[2px] relative rounded-bl-[10px] rounded-br-[1px] rounded-tl-[10px] w-[11px]" data-name="Horizontal Divider" />
-        </div>
-      </div>
-      <div className="absolute bottom-[1.4px] flex items-center justify-center left-[0.9px] size-[9.192px]" style={{ "--transform-inner-width": "1185", "--transform-inner-height": "0" } as CSSProperties}>
-        <div className="-rotate-135 flex-none">
-          <div className="bg-black h-[2px] relative rounded-bl-[10px] rounded-br-[10px] rounded-tl-[10px] w-[11px]" data-name="Horizontal Divider" />
-        </div>
-      </div>
-    </div>
-  );
+  return <LucideArrow direction="left" size={20} strokeWidth={2} className="shrink-0 text-black" />;
 }
 
 function GreyL() {
@@ -5918,21 +5737,7 @@ function Container124() {
 }
 
 function ArrowIcon2() {
-  return (
-    <div className="relative size-[20px]" data-name="arrow icon">
-      <div className="absolute bg-black h-[2px] left-px rounded-[3px] top-[9px] w-[19px]" data-name="Horizontal Divider" />
-      <div className="absolute flex items-center justify-center left-[0.9px] size-[9.195px] top-[1.4px]" style={{ "--transform-inner-width": "1185", "--transform-inner-height": "0" } as CSSProperties}>
-        <div className="flex-none rotate-135">
-          <div className="bg-black h-[2.008px] relative rounded-bl-[10px] rounded-br-[1px] rounded-tl-[10px] w-[10.996px]" data-name="Background" />
-        </div>
-      </div>
-      <div className="absolute bottom-[1.41px] flex items-center justify-center left-[0.9px] size-[9.19px]" style={{ "--transform-inner-width": "1185", "--transform-inner-height": "0" } as CSSProperties}>
-        <div className="-rotate-135 flex-none">
-          <div className="bg-black h-[2.001px] relative rounded-bl-[10px] rounded-br-[10px] rounded-tl-[10px] w-[10.996px]" data-name="Background" />
-        </div>
-      </div>
-    </div>
-  );
+  return <LucideArrow direction="right" size={20} strokeWidth={2} className="shrink-0 text-black" />;
 }
 
 function GreyR() {
@@ -5940,11 +5745,7 @@ function GreyR() {
     <div className="bg-[#ddd] flex-[1_0_0] min-h-px relative rounded-[32px] w-full" data-name="Grey - R">
       <div className="flex flex-row items-center justify-center overflow-clip rounded-[inherit] size-full">
         <div className="content-stretch flex items-center justify-center p-[12px] relative size-full">
-          <div className="flex items-center justify-center min-h-[20px] min-w-[20px] relative shrink-0">
-            <div className="flex-none rotate-180">
-              <ArrowIcon2 />
-            </div>
-          </div>
+          <ArrowIcon2 />
         </div>
       </div>
     </div>
@@ -6023,7 +5824,7 @@ export function TestimonialsSectionFrame() {
 function Blur8() {
   return (
     <div className="-translate-x-1/2 absolute blur-[0px] content-stretch flex items-start justify-center left-[calc(50%-353.89px)] top-[-0.5px]" data-name="Blur">
-      <div className="flex flex-col font-['Cal_Sans:Regular',sans-serif] justify-center leading-[0] not-italic relative shrink-0 text-[#131313] text-[64px] text-center whitespace-nowrap">
+      <div className="type-display-char flex flex-col justify-center leading-[0] relative shrink-0 text-center whitespace-nowrap">
         <p className="leading-[68px]">Y</p>
       </div>
     </div>
@@ -6033,7 +5834,7 @@ function Blur8() {
 function Blur9() {
   return (
     <div className="-translate-x-1/2 absolute blur-[0px] content-stretch flex items-start justify-center left-[calc(50%-317.16px)] top-[-0.5px]" data-name="Blur">
-      <div className="flex flex-col font-['Cal_Sans:Regular',sans-serif] justify-center leading-[0] not-italic relative shrink-0 text-[#131313] text-[64px] text-center whitespace-nowrap">
+      <div className="type-display-char flex flex-col justify-center leading-[0] relative shrink-0 text-center whitespace-nowrap">
         <p className="leading-[68px]">o</p>
       </div>
     </div>
@@ -6043,7 +5844,7 @@ function Blur9() {
 function Blur10() {
   return (
     <div className="-translate-x-1/2 absolute blur-[0px] content-stretch flex items-start justify-center left-[calc(50%-280.12px)] top-[-0.5px]" data-name="Blur">
-      <div className="flex flex-col font-['Cal_Sans:Regular',sans-serif] justify-center leading-[0] not-italic relative shrink-0 text-[#131313] text-[64px] text-center whitespace-nowrap">
+      <div className="type-display-char flex flex-col justify-center leading-[0] relative shrink-0 text-center whitespace-nowrap">
         <p className="leading-[68px]">u</p>
       </div>
     </div>
@@ -6053,7 +5854,7 @@ function Blur10() {
 function Blur11() {
   return (
     <div className="-translate-x-1/2 absolute blur-[0px] content-stretch flex items-start justify-center left-[calc(50%-251.47px)] top-[-0.5px]" data-name="Blur">
-      <div className="flex flex-col font-['Cal_Sans:Regular',sans-serif] justify-center leading-[0] not-italic relative shrink-0 text-[#131313] text-[64px] text-center whitespace-nowrap">
+      <div className="type-display-char flex flex-col justify-center leading-[0] relative shrink-0 text-center whitespace-nowrap">
         <p className="leading-[68px]">r</p>
       </div>
     </div>
@@ -6063,7 +5864,7 @@ function Blur11() {
 function Blur12() {
   return (
     <div className="-translate-x-1/2 absolute blur-[0px] content-stretch flex items-start justify-center left-[calc(50%-205.39px)] top-[-0.5px]" data-name="Blur">
-      <div className="flex flex-col font-['Cal_Sans:Regular',sans-serif] justify-center leading-[0] not-italic relative shrink-0 text-[#131313] text-[64px] text-center whitespace-nowrap">
+      <div className="type-display-char flex flex-col justify-center leading-[0] relative shrink-0 text-center whitespace-nowrap">
         <p className="leading-[68px]">Q</p>
       </div>
     </div>
@@ -6073,7 +5874,7 @@ function Blur12() {
 function Blur13() {
   return (
     <div className="-translate-x-1/2 absolute blur-[0px] content-stretch flex items-start justify-center left-[calc(50%-162.59px)] top-[-0.5px]" data-name="Blur">
-      <div className="flex flex-col font-['Cal_Sans:Regular',sans-serif] justify-center leading-[0] not-italic relative shrink-0 text-[#131313] text-[64px] text-center whitespace-nowrap">
+      <div className="type-display-char flex flex-col justify-center leading-[0] relative shrink-0 text-center whitespace-nowrap">
         <p className="leading-[68px]">u</p>
       </div>
     </div>
@@ -6083,7 +5884,7 @@ function Blur13() {
 function Blur14() {
   return (
     <div className="-translate-x-1/2 absolute blur-[0px] content-stretch flex items-start justify-center left-[calc(50%-126.44px)] top-[-0.5px]" data-name="Blur">
-      <div className="flex flex-col font-['Cal_Sans:Regular',sans-serif] justify-center leading-[0] not-italic relative shrink-0 text-[#131313] text-[64px] text-center whitespace-nowrap">
+      <div className="type-display-char flex flex-col justify-center leading-[0] relative shrink-0 text-center whitespace-nowrap">
         <p className="leading-[68px]">e</p>
       </div>
     </div>
@@ -6093,7 +5894,7 @@ function Blur14() {
 function Blur15() {
   return (
     <div className="-translate-x-1/2 absolute blur-[0px] content-stretch flex items-start justify-center left-[calc(50%-94.33px)] top-[-0.5px]" data-name="Blur">
-      <div className="flex flex-col font-['Cal_Sans:Regular',sans-serif] justify-center leading-[0] not-italic relative shrink-0 text-[#131313] text-[64px] text-center whitespace-nowrap">
+      <div className="type-display-char flex flex-col justify-center leading-[0] relative shrink-0 text-center whitespace-nowrap">
         <p className="leading-[68px]">s</p>
       </div>
     </div>
@@ -6103,7 +5904,7 @@ function Blur15() {
 function Blur16() {
   return (
     <div className="-translate-x-1/2 absolute blur-[0px] content-stretch flex items-start justify-center left-[calc(50%-70.11px)] top-[-0.5px]" data-name="Blur">
-      <div className="flex flex-col font-['Cal_Sans:Regular',sans-serif] justify-center leading-[0] not-italic relative shrink-0 text-[#131313] text-[64px] text-center whitespace-nowrap">
+      <div className="type-display-char flex flex-col justify-center leading-[0] relative shrink-0 text-center whitespace-nowrap">
         <p className="leading-[68px]">t</p>
       </div>
     </div>
@@ -6113,7 +5914,7 @@ function Blur16() {
 function Blur17() {
   return (
     <div className="-translate-x-1/2 absolute blur-[0px] content-stretch flex items-start justify-center left-[calc(50%-52.61px)] top-[-0.5px]" data-name="Blur">
-      <div className="flex flex-col font-['Cal_Sans:Regular',sans-serif] justify-center leading-[0] not-italic relative shrink-0 text-[#131313] text-[64px] text-center whitespace-nowrap">
+      <div className="type-display-char flex flex-col justify-center leading-[0] relative shrink-0 text-center whitespace-nowrap">
         <p className="leading-[68px]">i</p>
       </div>
     </div>
@@ -6123,7 +5924,7 @@ function Blur17() {
 function Blur18() {
   return (
     <div className="-translate-x-1/2 absolute blur-[0px] content-stretch flex items-start justify-center left-[calc(50%-26.84px)] top-[-0.5px]" data-name="Blur">
-      <div className="flex flex-col font-['Cal_Sans:Regular',sans-serif] justify-center leading-[0] not-italic relative shrink-0 text-[#131313] text-[64px] text-center whitespace-nowrap">
+      <div className="type-display-char flex flex-col justify-center leading-[0] relative shrink-0 text-center whitespace-nowrap">
         <p className="leading-[68px]">o</p>
       </div>
     </div>
@@ -6133,7 +5934,7 @@ function Blur18() {
 function Blur19() {
   return (
     <div className="-translate-x-1/2 absolute blur-[0px] content-stretch flex items-start justify-center left-[calc(50%+10.69px)] top-[-0.5px]" data-name="Blur">
-      <div className="flex flex-col font-['Cal_Sans:Regular',sans-serif] justify-center leading-[0] not-italic relative shrink-0 text-[#131313] text-[64px] text-center whitespace-nowrap">
+      <div className="type-display-char flex flex-col justify-center leading-[0] relative shrink-0 text-center whitespace-nowrap">
         <p className="leading-[68px]">n</p>
       </div>
     </div>
@@ -6143,7 +5944,7 @@ function Blur19() {
 function Blur20() {
   return (
     <div className="-translate-x-1/2 absolute blur-[0px] content-stretch flex items-start justify-center left-[calc(50%+42.36px)] top-[-0.5px]" data-name="Blur">
-      <div className="flex flex-col font-['Cal_Sans:Regular',sans-serif] justify-center leading-[0] not-italic relative shrink-0 text-[#131313] text-[64px] text-center whitespace-nowrap">
+      <div className="type-display-char flex flex-col justify-center leading-[0] relative shrink-0 text-center whitespace-nowrap">
         <p className="leading-[68px]">s</p>
       </div>
     </div>
@@ -6153,7 +5954,7 @@ function Blur20() {
 function Blur21() {
   return (
     <div className="-translate-x-1/2 absolute blur-[0px] content-stretch flex items-start justify-center left-[calc(50%+63.58px)] top-[-0.5px]" data-name="Blur">
-      <div className="flex flex-col font-['Cal_Sans:Regular',sans-serif] justify-center leading-[0] not-italic relative shrink-0 text-[#131313] text-[64px] text-center whitespace-nowrap">
+      <div className="type-display-char flex flex-col justify-center leading-[0] relative shrink-0 text-center whitespace-nowrap">
         <p className="leading-[68px]">,</p>
       </div>
     </div>
@@ -6163,7 +5964,7 @@ function Blur21() {
 function Blur22() {
   return (
     <div className="-translate-x-1/2 absolute blur-[0px] content-stretch flex items-start justify-center left-[calc(50%+102.44px)] top-[-0.5px]" data-name="Blur">
-      <div className="flex flex-col font-['Cal_Sans:Regular',sans-serif] justify-center leading-[0] not-italic relative shrink-0 text-[#131313] text-[64px] text-center whitespace-nowrap">
+      <div className="type-display-char flex flex-col justify-center leading-[0] relative shrink-0 text-center whitespace-nowrap">
         <p className="leading-[68px]">A</p>
       </div>
     </div>
@@ -6173,7 +5974,7 @@ function Blur22() {
 function Blur23() {
   return (
     <div className="-translate-x-1/2 absolute blur-[0px] content-stretch flex items-start justify-center left-[calc(50%+141.8px)] top-[-0.5px]" data-name="Blur">
-      <div className="flex flex-col font-['Cal_Sans:Regular',sans-serif] justify-center leading-[0] not-italic relative shrink-0 text-[#131313] text-[64px] text-center whitespace-nowrap">
+      <div className="type-display-char flex flex-col justify-center leading-[0] relative shrink-0 text-center whitespace-nowrap">
         <p className="leading-[68px]">n</p>
       </div>
     </div>
@@ -6183,7 +5984,7 @@ function Blur23() {
 function Blur24() {
   return (
     <div className="-translate-x-1/2 absolute blur-[0px] content-stretch flex items-start justify-center left-[calc(50%+173.47px)] top-[-0.5px]" data-name="Blur">
-      <div className="flex flex-col font-['Cal_Sans:Regular',sans-serif] justify-center leading-[0] not-italic relative shrink-0 text-[#131313] text-[64px] text-center whitespace-nowrap">
+      <div className="type-display-char flex flex-col justify-center leading-[0] relative shrink-0 text-center whitespace-nowrap">
         <p className="leading-[68px]">s</p>
       </div>
     </div>
@@ -6193,7 +5994,7 @@ function Blur24() {
 function Blur25() {
   return (
     <div className="-translate-x-1/2 absolute blur-[0px] content-stretch flex items-start justify-center left-[calc(50%+212.69px)] top-[-0.5px]" data-name="Blur">
-      <div className="flex flex-col font-['Cal_Sans:Regular',sans-serif] justify-center leading-[0] not-italic relative shrink-0 text-[#131313] text-[64px] text-center whitespace-nowrap">
+      <div className="type-display-char flex flex-col justify-center leading-[0] relative shrink-0 text-center whitespace-nowrap">
         <p className="leading-[68px]">w</p>
       </div>
     </div>
@@ -6203,7 +6004,7 @@ function Blur25() {
 function Blur26() {
   return (
     <div className="-translate-x-1/2 absolute blur-[0px] content-stretch flex items-start justify-center left-[calc(50%+256.64px)] top-[-0.5px]" data-name="Blur">
-      <div className="flex flex-col font-['Cal_Sans:Regular',sans-serif] justify-center leading-[0] not-italic relative shrink-0 text-[#131313] text-[64px] text-center whitespace-nowrap">
+      <div className="type-display-char flex flex-col justify-center leading-[0] relative shrink-0 text-center whitespace-nowrap">
         <p className="leading-[68px]">e</p>
       </div>
     </div>
@@ -6213,7 +6014,7 @@ function Blur26() {
 function Blur27() {
   return (
     <div className="-translate-x-1/2 absolute blur-[0px] content-stretch flex items-start justify-center left-[calc(50%+285.75px)] top-[-0.5px]" data-name="Blur">
-      <div className="flex flex-col font-['Cal_Sans:Regular',sans-serif] justify-center leading-[0] not-italic relative shrink-0 text-[#131313] text-[64px] text-center whitespace-nowrap">
+      <div className="type-display-char flex flex-col justify-center leading-[0] relative shrink-0 text-center whitespace-nowrap">
         <p className="leading-[68px]">r</p>
       </div>
     </div>
@@ -6223,7 +6024,7 @@ function Blur27() {
 function Blur28() {
   return (
     <div className="-translate-x-1/2 absolute blur-[0px] content-stretch flex items-start justify-center left-[calc(50%+314.83px)] top-[-0.5px]" data-name="Blur">
-      <div className="flex flex-col font-['Cal_Sans:Regular',sans-serif] justify-center leading-[0] not-italic relative shrink-0 text-[#131313] text-[64px] text-center whitespace-nowrap">
+      <div className="type-display-char flex flex-col justify-center leading-[0] relative shrink-0 text-center whitespace-nowrap">
         <p className="leading-[68px]">e</p>
       </div>
     </div>
@@ -6233,7 +6034,7 @@ function Blur28() {
 function Blur29() {
   return (
     <div className="-translate-x-1/2 absolute blur-[0px] content-stretch flex items-start justify-center left-[calc(50%+352.94px)] top-[-0.5px]" data-name="Blur">
-      <div className="flex flex-col font-['Cal_Sans:Regular',sans-serif] justify-center leading-[0] not-italic relative shrink-0 text-[#131313] text-[64px] text-center whitespace-nowrap">
+      <div className="type-display-char flex flex-col justify-center leading-[0] relative shrink-0 text-center whitespace-nowrap">
         <p className="leading-[68px]">d</p>
       </div>
     </div>
@@ -6282,7 +6083,7 @@ function Container128() {
 function Top() {
   return (
     <div className="content-stretch flex flex-col gap-[16px] items-center overflow-clip relative shrink-0 w-full" data-name="Top">
-      <div className="flex flex-col font-['Inter:Medium',sans-serif] font-medium justify-center leading-[0] not-italic relative shrink-0 text-[#ff4d00] text-[24px] text-center tracking-[-1.92px] w-full">
+      <div className="type-eyebrow text-center flex flex-col justify-center leading-[0] relative shrink-0 w-full">
         <p className="leading-[40px]">( FAQ’s️ )</p>
       </div>
       <Heading2 />
@@ -6400,7 +6201,7 @@ function Top2() {
 function Container134() {
   return (
     <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-name="Container">
-      <div className="flex flex-col font-['Inter:Regular',sans-serif] font-normal justify-center leading-[0] not-italic relative shrink-0 text-[#5c5c5c] text-[20px] tracking-[-0.14px] w-full">
+      <div className="type-lead flex flex-col justify-center leading-[0] relative shrink-0 w-full">
         <p className="leading-[normal]">Pretty quick! Most designs are delivered in 2–3 business days. We prioritize quality without slowing you down.</p>
       </div>
     </div>
@@ -8152,7 +7953,7 @@ export function FooterCtaSectionFrame({ sectionRef }: FooterCtaSectionFrameProps
 function WhyPeopleChooseUsHeading() {
   return (
     <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-name="WHY PEOPLE CHOOSE US → Heading 2">
-      <div className="flex flex-col font-['Inter:Bold',sans-serif] font-bold justify-center leading-[0] not-italic relative shrink-0 text-[24px] text-black tracking-[-0.32px] w-full">
+      <div className="type-eyebrow-neutral flex flex-col justify-center leading-[0] relative shrink-0 w-full">
         <p className="leading-[20px]">WHY PEOPLE CHOOSE US</p>
       </div>
     </div>
@@ -8174,7 +7975,7 @@ function Gap() {
 function AdvantagesHeading() {
   return (
     <div className="content-stretch flex flex-[1_0_0] flex-col items-start min-w-px relative" data-name="Advantages: → Heading 1">
-      <div className="flex flex-col font-['Inter:Semi_Bold',sans-serif] font-semibold justify-center leading-[0] not-italic relative shrink-0 text-[72px] text-black tracking-[-3.6px] w-full">
+      <div className="type-display flex flex-col justify-center leading-[0] relative shrink-0 w-full">
         <p data-advantages-title className="leading-[80px]">Advantages:</p>
       </div>
     </div>
@@ -8201,7 +8002,7 @@ function Headblock() {
 function Container182() {
   return (
     <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-name="Container">
-      <div className="flex flex-col font-['Inter:Semi_Bold',sans-serif] font-semibold justify-center leading-[0] not-italic relative shrink-0 text-[#828487] text-[12px] tracking-[-0.36px] whitespace-nowrap">
+      <div className="type-label-sm flex flex-col justify-center leading-[0] relative shrink-0 whitespace-nowrap">
         <p className="leading-[16px]">Expertise</p>
       </div>
     </div>
@@ -8227,7 +8028,7 @@ function Sign() {
 function Container183() {
   return (
     <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-name="Container">
-      <div className="flex flex-col font-['Inter:Semi_Bold',sans-serif] font-semibold justify-center leading-[0] not-italic relative shrink-0 text-[#828487] text-[12px] tracking-[-0.36px] whitespace-nowrap">
+      <div className="type-label-sm flex flex-col justify-center leading-[0] relative shrink-0 whitespace-nowrap">
         <p className="leading-[16px]">Experience</p>
       </div>
     </div>
@@ -8314,7 +8115,7 @@ function NiceInterior() {
 function Heading27() {
   return (
     <div data-advantages-word-group="first-split" className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-name="Heading 4">
-      <div className="flex flex-col font-['Inter:Medium',sans-serif] font-medium justify-center leading-[0] not-italic relative shrink-0 text-[24px] text-white tracking-[-0.72px] w-full whitespace-pre-wrap">
+      <div className="type-title flex flex-col justify-center leading-[0] relative shrink-0 text-white w-full whitespace-pre-wrap">
         <p className="leading-[32px] mb-0">{`Unique Design `}</p>
         <p className="leading-[32px]">Aestetic</p>
       </div>
@@ -8528,7 +8329,7 @@ function Top9() {
 function StrongPortfolioReputationHeading() {
   return (
     <div className="content-stretch flex flex-col items-start relative shrink-0 w-[180px]" data-name="Strong Portfolio  & Reputation → Heading 4">
-      <div className="flex flex-col font-['Inter:Medium',sans-serif] font-medium justify-center leading-[0] not-italic relative shrink-0 text-[24px] text-white tracking-[-0.72px] whitespace-nowrap">
+      <div className="type-title flex flex-col justify-center leading-[0] relative shrink-0 text-white whitespace-nowrap">
         <p className="leading-[32px] mb-0 whitespace-pre">{`Strong Portfolio `}</p>
         <p className="leading-[32px] whitespace-pre">{`& Reputation`}</p>
       </div>
@@ -8895,7 +8696,7 @@ function Star() {
 function SeriousAttentionToDetailHeading() {
   return (
     <div data-advantages-word-group className="content-stretch flex flex-col items-start relative shrink-0 w-[200px]" data-name="Serious Attention to Detail → Heading 4">
-      <div className="flex flex-col font-['Inter:Medium',sans-serif] font-medium justify-center leading-[0] not-italic relative shrink-0 text-[24px] text-white tracking-[-0.72px] whitespace-nowrap">
+      <div className="type-title flex flex-col justify-center leading-[0] relative shrink-0 text-white whitespace-nowrap">
         <p className="leading-[32px] mb-0 whitespace-pre">{`Serious Attention `}</p>
         <p className="leading-[32px] whitespace-pre">to Detail</p>
       </div>
@@ -8930,12 +8731,11 @@ function Bento() {
 function Advantageslist() {
   return (
 
-<div
-      className="content-stretch flex flex-col gap-[72px] items-center justify-center max-w-[1920px] overflow-clip relative shrink-0 w-full"
+    <div
+      className={`${sectionShell.content} content-stretch flex flex-col items-center justify-center overflow-clip relative shrink-0`}
       data-advantages-reveal-target
       data-name="Advantageslist"
     >
-      <Headblock />
       <Bento />
     </div>
   );
@@ -8948,11 +8748,13 @@ export function AdvantagesSectionFrame() {
     <div
       ref={sectionRef}
       data-advantages-section
-      className="absolute content-stretch flex flex-col gap-[64px] items-center justify-center left-0 px-[64px] w-[1728px]"
+      className={`${sectionShell.artboard} ${sectionShell.sectionGap}`}
       style={{ top: sectionLayout.advantages }}
       data-name="Section - Advantages"
     >
-      <Blockslogan2 />
+      <div className={`${sectionShell.content} ${sectionShell.topPad}`}>
+        <AdvantagesSectionHeader />
+      </div>
       <Advantageslist />
     </div>
   );

@@ -1,5 +1,7 @@
 "use client";
 
+import { SectionHeading, SectionHeadingOffset } from "@/components/home/section-heading";
+import { sectionShell } from "@/lib/design/section-typography";
 import { useCallback, useRef, useState } from "react";
 import { TESTIMONIALS } from "./data";
 import { NavArrow } from "./nav-arrow";
@@ -33,88 +35,79 @@ export function TestimonialsSectionView() {
     <div
       ref={sectionRef}
       data-testimonials-section
-      className="flex w-full flex-col items-center overflow-visible"
+      className={`${sectionShell.content} ${sectionShell.sectionGap} ${sectionShell.topPad}`}
     >
-      <div className="flex w-full flex-col items-center px-[64px] pb-[40px]">
-        <div className="flex w-full max-w-[1920px] flex-col gap-[20px] pt-[8px]">
-          <div data-testimonials-heading className="overflow-visible">
-            <p className="font-['Inter',sans-serif] text-[24px] font-bold leading-[28px] tracking-[-0.32px] text-black">
-              WHAT CLIENTS ARE SAYING
-            </p>
+      <SectionHeading
+        eyebrow="Client voices"
+        titleLead="Proof from"
+        titleEmphasis="real partners"
+        subtitle="Feedback that fuels our work."
+        eyebrowDataAttr="data-testimonials-eyebrow"
+        titleLeadDataAttr="data-testimonials-title-lead"
+        titleEmphasisDataAttr="data-testimonials-title-emphasis"
+        titleWrapperDataAttr="data-testimonials-title"
+        subtitleDataAttr="data-testimonials-subtitle"
+      />
+
+      <div className="flex w-full flex-col gap-[10px]">
+        <div
+          ref={slideRef}
+          data-testimonials-slide
+          className="flex w-full items-start gap-[10px]"
+        >
+          <SectionHeadingOffset />
+
+          <div
+            data-testimonials-person
+            className="w-[310px] shrink-0 pt-[66px]"
+          >
+            <div className="flex w-[310px] flex-col gap-[16px]">
+              <div
+                className="flex aspect-square w-[96px] items-center justify-center overflow-hidden rounded-full"
+                style={{ background: testimonial.avatarGradient }}
+                aria-hidden
+              >
+                <span className="type-title font-semibold text-white">
+                  {testimonial.initials}
+                </span>
+              </div>
+              <div className="flex flex-col">
+                <p className="type-body-md whitespace-nowrap font-semibold">
+                  {testimonial.name}
+                </p>
+                <p className="type-caption font-medium">
+                  {testimonial.role}, {testimonial.company}
+                </p>
+              </div>
+            </div>
           </div>
-          <div data-testimonials-subtitle className="max-w-[270px]">
-            <p className="font-['Inter',sans-serif] text-[20px] font-medium leading-[22px] tracking-[-0.48px] text-[#828487]">
-              Our clients&apos; feedback fuels our drive for excellence.
-            </p>
+
+          <div
+            data-testimonials-copy
+            className="flex min-w-0 flex-1 flex-col gap-[22px]"
+          >
+            <TestimonialQuoteMark />
+            <div className="flex w-full flex-col gap-[36px]">
+              <div className="max-w-full pr-[48px]">
+                <p key={`${testimonial.id}-quote`} className="type-quote">
+                  {testimonial.quote}
+                </p>
+              </div>
+              <p key={`${testimonial.id}-context`} className="type-lead max-w-[670px]">
+                {testimonial.context}
+              </p>
+            </div>
           </div>
         </div>
 
-        <div className="flex w-[1583px] max-w-[1920px] flex-col gap-[10px]">
-          <div
-            ref={slideRef}
-            data-testimonials-slide
-            className="flex w-full items-start justify-center gap-[10px] overflow-visible"
-          >
-            <div
-              data-testimonials-person
-              className="w-[393.25px] shrink-0 overflow-visible pt-[66px]"
-            >
-              <div className="flex w-[310.66px] min-w-[111px] flex-col gap-[16px]">
-                <div
-                  className="flex aspect-square w-[96px] items-center justify-center overflow-hidden rounded-full"
-                  style={{ background: testimonial.avatarGradient }}
-                  aria-hidden
-                >
-                  <span className="font-['Inter',sans-serif] text-[28px] font-semibold tracking-[-0.02em] text-white">
-                    {testimonial.initials}
-                  </span>
-                </div>
-                <div className="flex flex-col">
-                  <p className="whitespace-nowrap font-['Inter',sans-serif] text-[16px] font-semibold leading-[22px] tracking-[-0.48px] text-black">
-                    {testimonial.name}
-                  </p>
-                  <p className="font-['Inter',sans-serif] text-[16px] font-medium leading-[22px] tracking-[-0.48px] text-[#828487]">
-                    {testimonial.role}, {testimonial.company}
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            <div
-              data-testimonials-copy
-              className="flex w-[1179.75px] flex-col gap-[22px] overflow-visible"
-            >
-              <TestimonialQuoteMark />
-              <div className="flex w-full flex-col gap-[36px]">
-                <div className="pr-[100px]">
-                  <p
-                    key={`${testimonial.id}-quote`}
-                    className="font-['Inter',sans-serif] text-[42px] font-semibold leading-[52px] tracking-[-1.26px] text-black"
-                  >
-                    {testimonial.quote}
-                  </p>
-                </div>
-                <div className="w-[670px] max-w-full">
-                  <p
-                    key={`${testimonial.id}-context`}
-                    className="font-['Inter',sans-serif] text-[24px] font-medium leading-[32px] tracking-[-0.72px] text-[#828487]"
-                  >
-                    {testimonial.context}
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div
-            data-testimonials-nav
-            className="flex w-full items-center justify-center gap-[10px] pt-[50px]"
-          >
-            <div className="h-[16px] w-[393.25px] shrink-0" aria-hidden />
-            <div className="flex w-[1179.75px] gap-[20px]">
-              <NavArrow direction="prev" label="Previous testimonial" onClick={goPrev} />
-              <NavArrow direction="next" label="Next testimonial" onClick={goNext} />
-            </div>
+        <div
+          data-testimonials-nav
+          className="flex w-full items-center gap-[10px] pt-[50px]"
+        >
+          <SectionHeadingOffset />
+          <div className="flex gap-[20px]">
+            <NavArrow direction="prev" label="Previous testimonial" onClick={goPrev} />
+            <NavArrow direction="next" label="Next testimonial" onClick={goNext} />
           </div>
         </div>
       </div>

@@ -41,7 +41,7 @@ function ContactPatternBackground() {
 
 function EmailMarqueeItem() {
   return (
-    <span className="font-['Cal_Sans',sans-serif] text-[clamp(28px,3vw,36px)] leading-[1.1] tracking-[-1.2px] whitespace-nowrap text-white">
+    <span className="type-title whitespace-nowrap text-[clamp(1.5rem,3vw,2.25rem)] text-white">
       {SUPPORT_EMAIL}
     </span>
   );
@@ -146,12 +146,12 @@ export function ContactSection() {
   };
 
   const fieldClass =
-    "contact-field w-full appearance-none rounded-none border-0 border-b border-white/20 bg-transparent pb-4 pt-2 font-['Inter',sans-serif] text-[clamp(18px,1.6vw,22px)] font-normal tracking-[-0.18px] text-white shadow-none ring-0 placeholder:text-white/45 outline-none transition-colors duration-200 focus:border-white/45 focus:placeholder:text-white/35";
+    "contact-field type-lead-inverse w-full appearance-none rounded-none border-0 border-b border-white/20 bg-transparent pb-4 pt-2 text-[clamp(1.125rem,1.6vw,1.375rem)] shadow-none ring-0 placeholder:text-white/45 outline-none transition-colors duration-200 focus:border-white/45 focus:placeholder:text-white/35";
 
   return (
     <div
       id="contact"
-      className="absolute left-[calc(50%+0.5px)] flex w-[1727px] min-w-[1667px] max-w-[1920px] -translate-x-1/2 flex-col items-center px-[64px]"
+      className="absolute left-[calc(50%+0.5px)] z-30 flex w-[1727px] min-w-[1667px] max-w-[1920px] -translate-x-1/2 flex-col items-center px-[64px]"
       style={{ top: sectionLayout.contact }}
       data-name="Container"
     >
@@ -185,7 +185,7 @@ export function ContactSection() {
               <div className="absolute inset-x-0 bottom-0 h-[55%] bg-gradient-to-b from-transparent via-[#0c0c0c]/40 to-[#0c0c0c]" />
               <h2
                 data-contact-heading-title
-                className="relative text-center font-['Inter',sans-serif] text-[clamp(72px,11vw,204px)] font-medium leading-[0.92] tracking-[-0.05em] bg-gradient-to-b from-white/[0.32] via-white/[0.16] to-transparent bg-clip-text text-transparent"
+                className="type-display-lead-inverse relative text-center text-[clamp(4.5rem,11vw,12.75rem)] leading-[0.92] bg-gradient-to-b from-white/[0.32] via-white/[0.16] to-transparent bg-clip-text text-transparent"
               >
                 Let&apos;s Connect
               </h2>
@@ -200,12 +200,12 @@ export function ContactSection() {
                   data-contact-animate
                   className="flex flex-col gap-4 text-white"
                 >
-                  <h3 className="font-['Cal_Sans',sans-serif] text-[clamp(40px,5vw,64px)] leading-[1.06] tracking-[-2px]">
+                  <h3 className="type-display-inverse text-[clamp(2.5rem,5vw,4rem)] leading-[1.06]">
                     Got project
                     <br />
                     in mind?
                   </h3>
-                  <p className="font-['Inter',sans-serif] text-[clamp(18px,1.5vw,20px)] leading-[1.35] tracking-[-0.14px] text-white/80">
+                  <p className="type-lead-inverse text-[clamp(1.125rem,1.5vw,1.25rem)]">
                     Let&apos;s make something happen together
                   </p>
                 </div>
@@ -217,7 +217,7 @@ export function ContactSection() {
                   onSubmit={onSubmit}
                 >
                   <label className="flex w-full flex-col gap-2.5">
-                    <span className="font-['Inter',sans-serif] text-[clamp(17px,1.4vw,20px)] leading-[1.4] tracking-[-0.16px] text-white">
+                    <span className="type-body-md text-[clamp(1.0625rem,1.4vw,1.25rem)] text-white">
                       Your Name
                     </span>
                     <input
@@ -234,7 +234,7 @@ export function ContactSection() {
                   </label>
 
                   <label className="flex w-full flex-col gap-2.5">
-                    <span className="font-['Inter',sans-serif] text-[clamp(17px,1.4vw,20px)] leading-[1.4] tracking-[-0.16px] text-white">
+                    <span className="type-body-md text-[clamp(1.0625rem,1.4vw,1.25rem)] text-white">
                       Your Email
                     </span>
                     <input
@@ -252,7 +252,7 @@ export function ContactSection() {
                   </label>
 
                   <label className="flex w-full flex-col gap-2.5">
-                    <span className="font-['Inter',sans-serif] text-[clamp(17px,1.4vw,20px)] leading-[1.4] tracking-[-0.16px] text-white">
+                    <span className="type-body-md text-[clamp(1.0625rem,1.4vw,1.25rem)] text-white">
                       Project Description
                     </span>
                     <textarea
@@ -272,7 +272,7 @@ export function ContactSection() {
                     <button
                       type="submit"
                       disabled={status === "submitting"}
-                      className="relative flex h-[clamp(52px,5vw,60px)] w-full items-center justify-center overflow-hidden rounded-[50px] bg-[#dcdcdc] font-['Inter',sans-serif] text-[clamp(16px,1.4vw,18px)] font-medium tracking-[-0.14px] text-[#0a0a0a] shadow-[0_12px_12px_-6px_rgba(26,26,26,0.12),0_5px_5px_-2px_rgba(26,26,26,0.06)] transition hover:bg-[#ececec] disabled:cursor-not-allowed disabled:opacity-70"
+                      className="type-body-md relative flex h-[clamp(52px,5vw,60px)] w-full items-center justify-center overflow-hidden rounded-[50px] bg-[#dcdcdc] text-[clamp(1rem,1.4vw,1.125rem)] text-[#0a0a0a] shadow-[0_12px_12px_-6px_rgba(26,26,26,0.12),0_5px_5px_-2px_rgba(26,26,26,0.06)] transition hover:bg-[#ececec] disabled:cursor-not-allowed disabled:opacity-70"
                     >
                       <span
                         aria-hidden
@@ -285,7 +285,7 @@ export function ContactSection() {
 
                     {status === "success" ? (
                       <p
-                        className="font-['Inter',sans-serif] text-[15px] text-white/85"
+                        className="type-body text-[0.9375rem] text-white/85"
                         role="status"
                       >
                         {sentViaWebhook
@@ -295,7 +295,7 @@ export function ContactSection() {
                     ) : null}
                     {status === "error" && error ? (
                       <p
-                        className="font-['Inter',sans-serif] text-[15px] text-[#ffb4a8]"
+                        className="type-body text-[0.9375rem] text-[#ffb4a8]"
                         role="alert"
                       >
                         {error}

@@ -1,5 +1,7 @@
 export { HomeHeader, HomeNotch, HeroSection } from "./header-hero-section";
 export { AboutSection } from "./about-section";
+export { IndustriesSection } from "./industries-section";
+export { FunnelSection } from "./funnel-section";
 export { ServicesSection } from "./services-section";
 export { ProcessSection } from "./process-section";
 export { TestimonialsSection } from "./testimonials-section";

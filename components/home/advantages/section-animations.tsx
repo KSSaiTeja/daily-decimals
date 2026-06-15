@@ -1,6 +1,7 @@
 "use client";
 
 import gsap from "gsap";
+import { splitTitleLines } from "@/lib/animation/split-chars";
 import { usePreloaderReady } from "@/components/preloader";
 import { useLayoutEffect, useRef } from "react";
 
@@ -22,21 +23,6 @@ const REVEAL_VISIBLE_RATIO = 0.28;
  * has scrolled the advantages block into the middle of the screen.
  */
 const REVEAL_ROOT_MARGIN = "-14% 0px -22% 0px";
-
-function splitChars(el: HTMLElement) {
-  if (el.querySelector("[data-advantages-char]")) return;
-  const raw = el.textContent ?? "";
-  if (!raw.trim()) return;
-
-  el.textContent = "";
-  for (const char of raw) {
-    const span = document.createElement("span");
-    span.dataset.advantagesChar = "true";
-    span.textContent = char === " " ? "\u00a0" : char;
-    span.style.display = "inline-block";
-    el.appendChild(span);
-  }
-}
 
 function splitWords(el: HTMLElement) {
   if (el.querySelector("[data-advantages-word]")) return;
@@ -85,14 +71,19 @@ export function useAdvantagesSectionAnimations() {
     let observer: IntersectionObserver | null = null;
 
     const ctx = gsap.context(() => {
-      const title = section.querySelector<HTMLElement>("[data-advantages-title]");
+      const eyebrow = section.querySelector<HTMLElement>("[data-advantages-eyebrow]");
+      const subtitle = section.querySelector<HTMLElement>("[data-advantages-subtitle]");
       const revealTarget =
         section.querySelector<HTMLElement>("[data-advantages-reveal-target]") ?? section;
       const imageNodes = section.querySelectorAll<HTMLElement>("[data-advantages-image]");
       const wordGroups = section.querySelectorAll<HTMLElement>("[data-advantages-word-group]");
 
-      if (title) splitChars(title);
-      const titleChars = title?.querySelectorAll<HTMLElement>("[data-advantages-char]") ?? [];
+      const titleChars = splitTitleLines(
+        section,
+        "[data-advantages-title-lead]",
+        "[data-advantages-title-emphasis]",
+        "advantages-char",
+      );
 
       wordGroups.forEach((group) => {
         const lines = group.querySelectorAll<HTMLElement>("p");
@@ -107,6 +98,8 @@ export function useAdvantagesSectionAnimations() {
       const reduce = prefersReducedMotion();
 
       if (reduce) {
+        if (eyebrow) gsap.set(eyebrow, { autoAlpha: 1, y: 0, filter: "blur(0px)" });
+        if (subtitle) gsap.set(subtitle, { autoAlpha: 1, y: 0, filter: "blur(0px)" });
         if (titleChars.length) gsap.set(titleChars, { autoAlpha: 1, y: 0, filter: "blur(0px)" });
         if (imageNodes.length) gsap.set(imageNodes, { autoAlpha: 1, scale: 1, filter: "blur(0px)" });
         wordGroups.forEach((group) => {
@@ -116,6 +109,8 @@ export function useAdvantagesSectionAnimations() {
         return;
       }
 
+      if (eyebrow) gsap.set(eyebrow, { autoAlpha: 0, y: 10, filter: "blur(6px)" });
+      if (subtitle) gsap.set(subtitle, { autoAlpha: 0, y: 12, filter: "blur(6px)" });
       if (titleChars.length) gsap.set(titleChars, { autoAlpha: 0, y: 14, filter: "blur(10px)" });
       if (imageNodes.length) {
         gsap.set(imageNodes, { autoAlpha: 0, scale: 1.085, filter: "blur(14px)" });
@@ -160,6 +155,14 @@ export function useAdvantagesSectionAnimations() {
           },
         });
 
+        if (eyebrow) {
+          tl.to(
+            eyebrow,
+            { autoAlpha: 1, y: 0, filter: "blur(0px)", duration: 0.48, ease: MOTION.easePrimary },
+            0,
+          );
+        }
+
         if (titleChars.length) {
           tl.to(
             titleChars,
@@ -167,11 +170,19 @@ export function useAdvantagesSectionAnimations() {
               autoAlpha: 1,
               y: 0,
               filter: "blur(0px)",
-              duration: 0.72,
-              stagger: 0.06,
+              duration: 0.56,
+              stagger: 0.016,
               ease: MOTION.easePrimary,
             },
-            0,
+            0.08,
+          );
+        }
+
+        if (subtitle) {
+          tl.to(
+            subtitle,
+            { autoAlpha: 1, y: 0, filter: "blur(0px)", duration: 0.72, ease: MOTION.easePrimary },
+            0.18,
           );
         }
 

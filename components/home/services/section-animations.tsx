@@ -1,6 +1,7 @@
 "use client";
 
 import gsap from "gsap";
+import { splitTitleLines } from "@/lib/animation/split-chars";
 import { usePreloaderReady } from "@/components/preloader";
 import { useLayoutEffect, useRef } from "react";
 
@@ -26,20 +27,25 @@ export function useServicesSectionAnimations() {
     const reduce = prefersReducedMotion();
 
     const ctx = gsap.context(() => {
-      const chars = section.querySelectorAll<HTMLElement>("[data-services-char]");
-      const subtitle = section.querySelector<HTMLElement>("[data-services-subtitle]");
+      const chars = splitTitleLines(
+        section,
+        "[data-services-title-lead]",
+        "[data-services-title-emphasis]",
+        "services-char",
+      );
+      const eyebrow = section.querySelector<HTMLElement>("[data-services-eyebrow]");
       const imageBox = section.querySelector<HTMLElement>("[data-services-image-box]");
       const marqueeTrack = section.querySelector<HTMLElement>("[data-services-marquee-track]");
 
       if (reduce) {
         if (chars.length) gsap.set(chars, { autoAlpha: 1, y: 0, filter: "blur(0px)" });
-        if (subtitle) gsap.set(subtitle, { autoAlpha: 1, y: 0, filter: "blur(0px)" });
+        if (eyebrow) gsap.set(eyebrow, { autoAlpha: 1, y: 0, filter: "blur(0px)" });
         if (imageBox) gsap.set(imageBox, { autoAlpha: 1, y: 0, scale: 1, filter: "blur(0px)" });
         return;
       }
 
       if (chars.length) gsap.set(chars, { autoAlpha: 0, y: 14, filter: "blur(8px)" });
-      if (subtitle) gsap.set(subtitle, { autoAlpha: 0, y: 24, filter: "blur(4px)" });
+      if (eyebrow) gsap.set(eyebrow, { autoAlpha: 0, y: 24, filter: "blur(4px)" });
       if (imageBox) gsap.set(imageBox, { autoAlpha: 0, y: 18, scale: 0.985, filter: "blur(12px)" });
 
       const runTimeline = () => {
@@ -69,9 +75,9 @@ export function useServicesSectionAnimations() {
           );
         }
 
-        if (subtitle) {
+        if (eyebrow) {
           tl.to(
-            subtitle,
+            eyebrow,
             {
               autoAlpha: 1,
               y: 0,

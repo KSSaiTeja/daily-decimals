@@ -6,11 +6,12 @@
  */
 
 export type ServiceLottieLabel =
-  | "Web Design"
-  | "Brand Design"
-  | "Social Media"
-  | "SEO"
-  | "Production";
+  | "Strategy"
+  | "Design"
+  | "Content"
+  | "Performance"
+  | "Product"
+  | "Media";
 
 export type ServiceLottieConfig = {
   src: string;
@@ -30,12 +31,12 @@ const LOTTIE_ASSETS = {
   webDesign: {
     src: "/lottie/Web%20Design.json",
     background: "#E9E9E9",
-    inset: "10%",
+    inset: "2%",
   },
   brandDesign: {
     src: "/lottie/Branding.json",
     background: "#F5F5F5",
-    inset: "8%",
+    inset: "2%",
   },
 } as const;
 
@@ -45,11 +46,12 @@ function lottieForTab(asset: keyof typeof LOTTIE_ASSETS): ServiceLottieConfig {
 
 /** Per-tab Lottie presentation. Placeholder tabs reuse the two current exports. */
 export const SERVICE_LOTTIE: Record<ServiceLottieLabel, ServiceLottieConfig> = {
-  "Web Design": lottieForTab("webDesign"),
-  "Brand Design": lottieForTab("brandDesign"),
-  "Social Media": lottieForTab("brandDesign"),
-  SEO: lottieForTab("webDesign"),
-  Production: lottieForTab("brandDesign"),
+  Strategy: lottieForTab("webDesign"),
+  Design: lottieForTab("brandDesign"),
+  Content: lottieForTab("brandDesign"),
+  Performance: lottieForTab("webDesign"),
+  Product: lottieForTab("webDesign"),
+  Media: lottieForTab("brandDesign"),
 };
 
 export const SERVICE_LOTTIE_LABELS = Object.keys(SERVICE_LOTTIE) as ServiceLottieLabel[];

@@ -19,7 +19,7 @@ function RibbonMarqueeItem({ label }: { label: string }) {
   return (
     <div className="flex h-[72px] shrink-0 items-center gap-2">
       <RibbonIcon />
-      <span className="font-['Inter:Semi_Bold',sans-serif] text-[32px] font-semibold leading-none tracking-[-2.56px] whitespace-nowrap text-white">
+      <span className="type-marquee whitespace-nowrap">
         {label}
       </span>
     </div>

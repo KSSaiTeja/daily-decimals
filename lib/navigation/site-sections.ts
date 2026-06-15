@@ -7,7 +7,7 @@ export type SiteSection = {
 export const SITE_NAV_SECTIONS: SiteSection[] = [
   { id: "about", label: "About" },
   { id: "services", label: "Services" },
-  { id: "process", label: "Process" },
+  { id: "process", label: "Approach" },
   { id: "testimonials", label: "Testimonials" },
   { id: "contact", label: "Contact" },
 ];

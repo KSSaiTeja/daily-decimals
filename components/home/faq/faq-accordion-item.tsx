@@ -68,7 +68,7 @@ export function FaqAccordionItem({ item, open, onToggle }: FaqAccordionItemProps
           aria-controls={panelId}
           onClick={onToggle}
         >
-          <span className="flex-1 font-['Inter',sans-serif] text-[24px] font-medium leading-[28px] tracking-[-0.18px] text-black">
+          <span className="type-question flex-1">
             {item.question}
           </span>
           <FaqToggleIcon open={open} />
@@ -81,7 +81,7 @@ export function FaqAccordionItem({ item, open, onToggle }: FaqAccordionItemProps
           aria-hidden={!open}
         >
           <div ref={innerRef}>
-            <p className="font-['Inter',sans-serif] text-[20px] font-normal leading-[normal] tracking-[-0.14px] text-[#5c5c5c]">
+            <p className="type-lead">
               {item.answer}
             </p>
           </div>

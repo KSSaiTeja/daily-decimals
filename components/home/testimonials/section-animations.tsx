@@ -1,6 +1,7 @@
 "use client";
 
 import gsap from "gsap";
+import { splitTitleLines } from "@/lib/animation/split-chars";
 import { usePreloaderReady } from "@/components/preloader";
 import { useCallback, useLayoutEffect, useRef, type RefObject } from "react";
 
@@ -34,15 +35,24 @@ export function useTestimonialsSectionAnimations({
     const reduce = prefersReducedMotion();
 
     const ctx = gsap.context(() => {
-      const heading = section.querySelector<HTMLElement>("[data-testimonials-heading]");
+      const eyebrow = section.querySelector<HTMLElement>("[data-testimonials-eyebrow]");
+      const title = section.querySelector<HTMLElement>("[data-testimonials-title]");
       const subtitle = section.querySelector<HTMLElement>("[data-testimonials-subtitle]");
+      const titleChars = splitTitleLines(
+        section,
+        "[data-testimonials-title-lead]",
+        "[data-testimonials-title-emphasis]",
+        "testimonials-char",
+      );
       const slide = slideRef.current;
       const person = slide?.querySelector<HTMLElement>("[data-testimonials-person]");
       const copy = slide?.querySelector<HTMLElement>("[data-testimonials-copy]");
       const nav = section.querySelector<HTMLElement>("[data-testimonials-nav]");
 
       if (reduce) {
-        if (heading) gsap.set(heading, { autoAlpha: 1, y: 0, filter: "blur(0px)" });
+        if (eyebrow) gsap.set(eyebrow, { autoAlpha: 1, y: 0, filter: "blur(0px)" });
+        if (title) gsap.set(title, { autoAlpha: 1, y: 0, filter: "blur(0px)" });
+        if (titleChars.length) gsap.set(titleChars, { autoAlpha: 1, y: 0, filter: "blur(0px)" });
         if (subtitle) gsap.set(subtitle, { autoAlpha: 1, y: 0, filter: "blur(0px)" });
         if (slide) gsap.set(slide, { autoAlpha: 1, y: 0, filter: "blur(0px)" });
         if (person) gsap.set(person, { autoAlpha: 1, y: 0, filter: "blur(0px)" });
@@ -51,7 +61,9 @@ export function useTestimonialsSectionAnimations({
         return;
       }
 
-      if (heading) gsap.set(heading, { autoAlpha: 0, y: 10, filter: "blur(8px)" });
+      if (eyebrow) gsap.set(eyebrow, { autoAlpha: 0, y: 10, filter: "blur(8px)" });
+      if (title) gsap.set(title, { autoAlpha: 1, y: 0 });
+      if (titleChars.length) gsap.set(titleChars, { autoAlpha: 0, y: 14, filter: "blur(8px)" });
       if (subtitle) gsap.set(subtitle, { autoAlpha: 0, y: 12, filter: "blur(6px)" });
       if (slide) gsap.set(slide, { autoAlpha: 1, y: 0 });
       if (person) gsap.set(person, { autoAlpha: 0, y: 18, filter: "blur(10px)" });
@@ -70,17 +82,32 @@ export function useTestimonialsSectionAnimations({
           },
         });
 
-        if (heading) {
+        if (eyebrow) {
           tl.to(
-            heading,
+            eyebrow,
             {
               autoAlpha: 1,
               y: 0,
               filter: "blur(0px)",
-              duration: 0.88,
+              duration: 0.72,
               ease: MOTION.easePrimary,
             },
             0,
+          );
+        }
+
+        if (titleChars.length) {
+          tl.to(
+            titleChars,
+            {
+              autoAlpha: 1,
+              y: 0,
+              filter: "blur(0px)",
+              duration: 0.56,
+              stagger: 0.016,
+              ease: MOTION.easePrimary,
+            },
+            0.06,
           );
         }
 
@@ -94,7 +121,7 @@ export function useTestimonialsSectionAnimations({
               duration: 0.82,
               ease: MOTION.easePrimary,
             },
-            0.1,
+            0.14,
           );
         }
 
